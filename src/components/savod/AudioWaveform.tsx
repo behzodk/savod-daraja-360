@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   level: number; // 0..1
@@ -7,13 +8,10 @@ interface Props {
 }
 
 export function AudioWaveform({ level, active, bars = 32 }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
   const historyRef = useRef<number[]>(Array(bars).fill(0));
 
   useEffect(() => {
-    if (!active) {
-      historyRef.current = Array(bars).fill(0);
-    }
+    if (!active) historyRef.current = Array(bars).fill(0);
   }, [active, bars]);
 
   if (active) {
@@ -22,23 +20,14 @@ export function AudioWaveform({ level, active, bars = 32 }: Props) {
   }
 
   return (
-    <div
-      ref={ref}
-      className="flex items-end gap-1 h-12 w-full max-w-xs"
-      aria-hidden
-    >
-      {historyRef.current.map((l, i) => {
-        const h = active ? Math.max(2, l * 48) : 2;
-        return (
-          <div
-            key={i}
-            className={`flex-1 rounded-sm transition-[height] duration-75 ${
-              active ? "bg-info" : "bg-border"
-            }`}
-            style={{ height: `${h}px` }}
-          />
-        );
-      })}
+    <div className="flex h-12 w-full max-w-xs items-center gap-1" aria-hidden>
+      {historyRef.current.map((l, i) => (
+        <div
+          key={i}
+          className={cn("h-full flex-1 rounded-full", active ? "bg-primary" : "bg-border")}
+          style={{ transform: `scaleY(${active ? Math.max(0.06, l) : 0.06})` }}
+        />
+      ))}
     </div>
   );
 }

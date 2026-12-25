@@ -1,64 +1,64 @@
-import type { ConceptNode, ConceptRelation } from "@/lib/savod/types";
+import { Check } from "lucide-react";
+import { hasConceptAnalysis, type ConceptAnalysis } from "@/lib/savod/labels";
+import type { Passage } from "@/lib/savod/types";
+import { cn } from "@/lib/utils";
 
-interface Props {
-  concepts: ConceptNode[];
-  relations: ConceptRelation[];
-  detectedConcepts: string[];
-  missingConcepts: string[];
-  detectedRelations: string[]; // "from->to"
-  missingRelations: string[];
-}
+/** The story as a chain: which events the child retold, and which causes went unsaid. */
+export function ConceptMap({ passage, analysis }: { passage: Passage; analysis: ConceptAnalysis }) {
+  if (!hasConceptAnalysis(passage, analysis)) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Bu matn uchun voqealar zanjiri hali avtomatik tahlil qilinmaydi. Qayta hikoyani o‘zingiz
+        baholang.
+      </p>
+    );
+  }
 
-export function ConceptMap({
-  concepts,
-  relations,
-  detectedConcepts,
-  detectedRelations,
-}: Props) {
   return (
-    <div className="space-y-3">
-      <ol className="space-y-2">
-        {concepts.map((c, i) => {
-          const detected = detectedConcepts.includes(c.id);
-          const nextRel = relations.find((r) => r.from === c.id);
-          const relKey = nextRel ? `${nextRel.from}->${nextRel.to}` : null;
-          const relDetected = relKey ? detectedRelations.includes(relKey) : true;
-          return (
-            <li key={c.id} className="flex flex-col">
-              <div
-                className={`flex items-center gap-3 rounded-lg border px-4 py-3 ${
-                  detected
-                    ? "bg-success-soft border-success/30"
-                    : "bg-danger-soft/40 border-danger/30 border-dashed"
-                }`}
-              >
-                <span
-                  className="h-6 w-6 rounded-full text-xs font-semibold flex items-center justify-center"
-                  style={{
-                    background: detected ? "var(--success)" : "var(--danger)",
-                    color: "white",
-                  }}
-                >
-                  {i + 1}
-                </span>
-                <span className="font-medium text-foreground">{c.label}</span>
-                <span className="ml-auto text-xs text-muted-foreground">
-                  {detected ? "Aniqlandi" : "Yetishmayapti"}
-                </span>
-              </div>
-              {nextRel && (
-                <div className="flex justify-start pl-3 my-1">
-                  <div
-                    className={`h-6 w-px ${
-                      relDetected ? "bg-success" : "border-l-2 border-dashed border-danger"
-                    }`}
-                  />
-                </div>
+    <ol>
+      {passage.expectedConcepts.map((c, i) => {
+        const told = analysis.detectedConcepts.includes(c.id);
+        const next = passage.expectedConcepts[i + 1];
+        const relation = passage.expectedRelations.find(
+          (r) => r.from === c.id && r.to === next?.id,
+        );
+        const linked = analysis.detectedRelations.includes(`${c.id}->${next?.id}`);
+        return (
+          <li key={c.id} className="relative grid grid-cols-[1.5rem_1fr] gap-x-3">
+            <span
+              className={cn(
+                "flex size-6 items-center justify-center rounded-full border-2",
+                told ? "border-good bg-good text-white" : "border-dashed border-help bg-card",
               )}
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+            >
+              {told && <Check className="size-3.5" strokeWidth={3} aria-hidden />}
+            </span>
+            <span className={cn("font-medium", !told && "text-help")}>
+              {c.label}
+              {!told && <span className="ml-2 text-sm font-normal">aytilmadi</span>}
+            </span>
+            {next && (
+              <>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "mx-auto min-h-8 border-l-2",
+                    linked ? "border-good" : "border-dashed border-help",
+                  )}
+                />
+                <span className="self-center py-1 text-sm">
+                  {relation?.label && (
+                    <span className={cn(linked ? "text-muted-foreground" : "marker")}>
+                      {relation.label}
+                      {!linked && <span className="sr-only"> (bog‘lanish aytilmadi)</span>}
+                    </span>
+                  )}
+                </span>
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -1,5 +1,5 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
-import { DashboardSidebar } from "@/components/savod/DashboardSidebar";
+import { AppHeader } from "@/components/savod/AppHeader";
 
 export const Route = createFileRoute("/_app")({
   component: AppLayout,
@@ -7,11 +7,11 @@ export const Route = createFileRoute("/_app")({
 
 function AppLayout() {
   return (
-    <div className="min-h-screen flex w-full bg-background">
-      <DashboardSidebar />
-      <main className="flex-1 min-w-0">
+    <>
+      <AppHeader />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
       </main>
-    </div>
+    </>
   );
 }

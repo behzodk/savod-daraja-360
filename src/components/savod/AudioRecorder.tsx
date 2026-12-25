@@ -1,29 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Pause, Play, Square, RotateCcw, Trash2 } from "lucide-react";
+import { Mic, Pause, Play, Square } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { AudioWaveform } from "./AudioWaveform";
+import { Notice } from "./Notice";
 
 type Status = "idle" | "recording" | "paused" | "stopped";
 
+const statusLabel: Record<Status, string> = {
+  idle: "Tayyor",
+  recording: "Tinglanmoqda",
+  paused: "Pauza",
+  stopped: "Yozuv tugallandi",
+};
+
 interface Props {
-  onLevel?: (level: number) => void;
-  onTick?: (sec: number) => void;
-  onComplete?: (blob: Blob, durationSec: number) => void;
+  onComplete: (blob: Blob) => void;
   maxSeconds?: number;
-  autoStart?: boolean;
 }
 
-export function AudioRecorder({
-  onLevel,
-  onTick,
-  onComplete,
-  maxSeconds,
-  autoStart,
-}: Props) {
+export function AudioRecorder({ onComplete, maxSeconds }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [seconds, setSeconds] = useState(0);
   const [level, setLevel] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
   const mediaRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -35,7 +34,12 @@ export function AudioRecorder({
 
   const startMeter = (stream: MediaStream) => {
     const Ctx =
-      (window as unknown as { AudioContext: typeof AudioContext; webkitAudioContext: typeof AudioContext }).AudioContext ||
+      (
+        window as unknown as {
+          AudioContext: typeof AudioContext;
+          webkitAudioContext: typeof AudioContext;
+        }
+      ).AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     const ctx = new Ctx();
     const source = ctx.createMediaStreamSource(stream);
@@ -55,7 +59,6 @@ export function AudioRecorder({
       const rms = Math.sqrt(sum / data.length);
       const lvl = Math.min(1, rms * 2.4);
       setLevel(lvl);
-      onLevel?.(lvl);
       rafRef.current = requestAnimationFrame(loop);
     };
     loop();
@@ -73,6 +76,10 @@ export function AudioRecorder({
     tickRef.current = null;
   };
 
+  const startClock = () => {
+    tickRef.current = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+  };
+
   const start = async () => {
     setError(null);
     try {
@@ -88,23 +95,12 @@ export function AudioRecorder({
       };
       mr.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: "audio/webm" });
-        const url = URL.createObjectURL(blob);
-        setBlobUrl(url);
-        onComplete?.(blob, seconds);
+        onComplete(blob);
       };
       mr.start(100);
       setStatus("recording");
       setSeconds(0);
-      tickRef.current = window.setInterval(() => {
-        setSeconds((s) => {
-          const next = s + 1;
-          onTick?.(next);
-          if (maxSeconds && next >= maxSeconds) {
-            stop();
-          }
-          return next;
-        });
-      }, 1000);
+      startClock();
     } catch (err) {
       console.error(err);
       setError(
@@ -121,9 +117,7 @@ export function AudioRecorder({
 
   const resume = () => {
     mediaRef.current?.resume();
-    tickRef.current = window.setInterval(() => {
-      setSeconds((s) => s + 1);
-    }, 1000);
+    startClock();
     setStatus("recording");
   };
 
@@ -135,127 +129,65 @@ export function AudioRecorder({
     setStatus("stopped");
   };
 
-  const reset = () => {
-    if (blobUrl) URL.revokeObjectURL(blobUrl);
-    setBlobUrl(null);
-    setSeconds(0);
-    setStatus("idle");
-  };
-
   useEffect(() => {
-    if (autoStart) void start();
-    return cleanup;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (maxSeconds && seconds >= maxSeconds && status === "recording") stop();
+  });
 
-  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
-  const ss = String(seconds % 60).padStart(2, "0");
+  useEffect(
+    () => () => {
+      // Leaving mid-recording discards it: without this the browser would still deliver the audio.
+      if (mediaRef.current) mediaRef.current.onstop = null;
+      cleanup();
+    },
+    [],
+  );
+
+  const clock = (sec: number) =>
+    `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 
   return (
-    <div className="rounded-xl border bg-card p-6">
-      {error && (
-        <div className="mb-4 rounded-md bg-danger-soft text-danger px-4 py-3 text-sm">
-          {error}
-          <button
-            onClick={() => void start()}
-            className="ml-3 underline font-medium"
-          >
-            Qayta urinib ko‘rish
-          </button>
-        </div>
-      )}
+    <div className="flex flex-col items-center gap-5 rounded-lg border bg-card p-6 sm:p-8">
+      {error && <Notice tone="help">{error}</Notice>}
 
-      <div className="flex flex-col items-center gap-4">
-        <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
-          <span
-            className={`h-2 w-2 rounded-full ${
-              status === "recording"
-                ? "bg-danger animate-pulse"
-                : status === "paused"
-                  ? "bg-warn"
-                  : status === "stopped"
-                    ? "bg-success"
-                    : "bg-muted-foreground/50"
-            }`}
-          />
-          {status === "recording"
-            ? "Tinglanmoqda"
-            : status === "paused"
-              ? "Pauza"
-              : status === "stopped"
-                ? "Yozuv tugallandi"
-                : "Tayyor"}
-        </div>
+      <p role="status" className="flex items-center gap-2 text-sm font-medium">
+        {status === "recording" && (
+          <span className="size-2.5 rounded-full bg-help motion-safe:animate-pulse" aria-hidden />
+        )}
+        {statusLabel[status]}
+      </p>
 
-        <div className="text-4xl font-display font-semibold tabular-nums text-navy">
-          {mm}:{ss}
-        </div>
+      <div className="text-5xl font-bold tabular-nums">
+        {clock(seconds)}
+        {maxSeconds && (
+          <span className="ml-2 text-lg font-normal text-muted-foreground">
+            / {clock(maxSeconds)}
+          </span>
+        )}
+      </div>
 
-        <AudioWaveform level={level} active={status === "recording"} />
+      <AudioWaveform level={level} active={status === "recording"} />
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {status === "idle" && (
-            <button
-              onClick={() => void start()}
-              className="inline-flex items-center gap-2 rounded-full bg-navy text-white px-5 py-2.5 font-medium hover:opacity-90"
-            >
-              <Mic className="h-4 w-4" /> Boshlash
-            </button>
-          )}
-          {status === "recording" && (
-            <>
-              <button
-                onClick={pause}
-                className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm hover:bg-muted"
-              >
-                <Pause className="h-4 w-4" /> Pauza
-              </button>
-              <button
-                onClick={stop}
-                className="inline-flex items-center gap-2 rounded-full bg-danger text-white px-4 py-2 text-sm hover:opacity-90"
-              >
-                <Square className="h-4 w-4" /> Tugatish
-              </button>
-            </>
-          )}
-          {status === "paused" && (
-            <>
-              <button
-                onClick={resume}
-                className="inline-flex items-center gap-2 rounded-full bg-navy text-white px-4 py-2 text-sm"
-              >
-                <Play className="h-4 w-4" /> Davom ettirish
-              </button>
-              <button
-                onClick={stop}
-                className="inline-flex items-center gap-2 rounded-full bg-danger text-white px-4 py-2 text-sm"
-              >
-                <Square className="h-4 w-4" /> Tugatish
-              </button>
-            </>
-          )}
-          {status === "stopped" && (
-            <>
-              {blobUrl && (
-                <audio src={blobUrl} controls className="h-9" />
-              )}
-              <button
-                onClick={reset}
-                className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm hover:bg-muted"
-              >
-                <RotateCcw className="h-4 w-4" /> Qayta yozish
-              </button>
-              <button
-                onClick={() => {
-                  reset();
-                }}
-                className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm text-danger hover:bg-danger-soft"
-              >
-                <Trash2 className="h-4 w-4" /> O‘chirish
-              </button>
-            </>
-          )}
-        </div>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {(status === "idle" || status === "stopped") && (
+          <Button size="lg" onClick={() => void start()}>
+            <Mic aria-hidden /> {status === "idle" ? "Boshlash" : "Qayta yozish"}
+          </Button>
+        )}
+        {status === "recording" && (
+          <Button size="lg" variant="outline" onClick={pause}>
+            <Pause aria-hidden /> Pauza
+          </Button>
+        )}
+        {status === "paused" && (
+          <Button size="lg" variant="outline" onClick={resume}>
+            <Play aria-hidden /> Davom ettirish
+          </Button>
+        )}
+        {(status === "recording" || status === "paused") && (
+          <Button size="lg" onClick={stop}>
+            <Square aria-hidden /> Tugatish
+          </Button>
+        )}
       </div>
     </div>
   );

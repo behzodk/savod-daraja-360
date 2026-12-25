@@ -1,11 +1,15 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { CheckCircle2, ChevronRight, Mic, Pencil } from "lucide-react";
-import { demoProfiles, passages, students } from "@/lib/savod/data";
-import { useSavod, buildAssessmentFromProfile } from "@/lib/savod/store";
+import { ArrowRight, Mic, Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 import { AudioRecorder } from "@/components/savod/AudioRecorder";
+import { Notice } from "@/components/savod/Notice";
+import { Working } from "@/components/savod/Working";
+import { passages, students } from "@/lib/savod/data";
 import { transcribeAudio } from "@/lib/savod/speech.functions";
+import { buildAssessmentFromProfile, useSavod } from "@/lib/savod/store";
 
 export const Route = createFileRoute("/assessment/question")({
   component: Question,
@@ -13,19 +17,19 @@ export const Route = createFileRoute("/assessment/question")({
 
 function Question() {
   const navigate = useNavigate();
-  const { draft, setDraft, saveResult } = useSavod();
+  const { draft, saveResult } = useSavod();
   const passage = passages.find((p) => p.id === draft.passageId) ?? passages[0];
-  const profile = demoProfiles.find((p) => p.id === draft.demoProfileId) ?? demoProfiles[0];
   const student = students.find((s) => s.id === draft.studentId) ?? students[0];
 
-  const [mode, setMode] = useState<"mic" | "text">("mic");
-  const [stage, setStage] = useState<"recording" | "transcribing" | "review">("recording");
+  const [mode, setMode] = useState("mic");
+  const [transcribing, setTranscribing] = useState(false);
+  const [transcribeError, setTranscribeError] = useState(false);
   const [text, setText] = useState("");
-  const [transcribeError, setTranscribeError] = useState<string | null>(null);
+  const [met, setMet] = useState<string[]>([]);
 
   const handleRecordingComplete = async (blob: Blob) => {
-    setStage("transcribing");
-    setTranscribeError(null);
+    setTranscribing(true);
+    setTranscribeError(false);
     try {
       const form = new FormData();
       form.append("audio", blob, "answer.webm");
@@ -34,136 +38,105 @@ function Question() {
       setText(result.text);
     } catch (err) {
       console.error(err);
-      setTranscribeError(
-        err instanceof Error ? err.message : "Nutqni tanib bo‘lish muvaffaqiyatsiz tugadi.",
-      );
-      setText("");
+      setTranscribeError(true);
     }
-    setStage("review");
+    setTranscribing(false);
+    // The transcript is reviewed in the same field the teacher can type into.
+    setMode("text");
   };
 
   const submit = () => {
-    setDraft({ inferenceTranscript: text });
-    const result = buildAssessmentFromProfile(draft, student.id, student.name, passage.id);
-    result.inferenceTranscript = text;
+    const result = {
+      ...buildAssessmentFromProfile(draft, student.id, student.name, passage.id),
+      inferenceTranscript: text,
+      inferenceCriteria: passage.inferenceRubric.map((criterion, i) => ({
+        id: `r${i + 1}`,
+        text: criterion,
+        detected: met.includes(criterion),
+      })),
+    };
     saveResult(result);
-    navigate({
-      to: "/assessment/result",
-      search: { id: result.id },
-    });
+    navigate({ to: "/assessment/result", search: { id: result.id } });
   };
 
+  if (transcribing) return <Working title="Nutq matnga aylantirilmoqda" />;
+
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
-      <h1 className="font-display text-2xl font-bold tracking-tight">3-bosqich: Mantiqiy savol</h1>
-      <p className="text-muted-foreground mt-1">
+    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <h1 className="font-reading text-2xl leading-snug font-normal tracking-normal sm:text-3xl sm:leading-snug">
+        {passage.inferenceQuestion}
+      </h1>
+      <p className="mt-4 text-muted-foreground">
         Javob matnda aynan yozilmagan. O‘qigan voqeangizga asoslanib xulosa qiling.
       </p>
 
-      <div className="mt-6 rounded-2xl border bg-card p-6">
-        <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Savol</div>
-        <p className="font-display text-xl">{passage.inferenceQuestion}</p>
-      </div>
-
-      <div className="mt-6 flex gap-2">
-        <button
-          onClick={() => setMode("mic")}
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-            mode === "mic" ? "bg-navy text-white" : "border hover:bg-muted"
-          }`}
-        >
-          <Mic className="h-4 w-4" /> Ovoz bilan javob
-        </button>
-        <button
-          onClick={() => setMode("text")}
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-            mode === "text" ? "bg-navy text-white" : "border hover:bg-muted"
-          }`}
-        >
-          <Pencil className="h-4 w-4" /> O‘qituvchi yozadi
-        </button>
-      </div>
-
-      <div className="mt-4">
-        {mode === "mic" && stage === "recording" && (
+      <Tabs value={mode} onValueChange={setMode} className="mt-8">
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:inline-grid sm:w-auto">
+          <TabsTrigger value="mic" className="h-11 gap-2">
+            <Mic className="size-4" aria-hidden /> Ovoz bilan javob
+          </TabsTrigger>
+          <TabsTrigger value="text" className="h-11 gap-2">
+            <Pencil className="size-4" aria-hidden /> Yozma javob
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="mic" className="mt-4">
           <AudioRecorder
             maxSeconds={45}
             onComplete={(blob) => void handleRecordingComplete(blob)}
           />
-        )}
-
-        {mode === "mic" && stage === "transcribing" && (
-          <div className="rounded-xl border bg-card p-10 text-center">
-            <div className="inline-block h-8 w-8 rounded-full border-4 border-info/30 border-t-info animate-spin" />
-            <p className="mt-4 text-sm text-muted-foreground">Nutq matnga aylantirilmoqda…</p>
-          </div>
-        )}
-
-        {mode === "text" && (
-          <textarea
+        </TabsContent>
+        <TabsContent value="text" className="mt-4">
+          {transcribeError && (
+            <Notice tone="help" className="mb-4">
+              Nutqni matnga aylantirib bo‘lmadi. Javobni qo‘lda yozing yoki qayta yozib oling.
+            </Notice>
+          )}
+          <label htmlFor="answer" className="text-lg font-bold">
+            Bolaning javobi
+          </label>
+          <Textarea
+            id="answer"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="w-full min-h-[120px] rounded-xl border bg-card p-3 text-sm"
-            placeholder="Bolaning javobini yozing..."
+            placeholder="Bolaning javobini yozing"
+            className="mt-2 min-h-28 bg-card text-base leading-relaxed"
           />
-        )}
+        </TabsContent>
+      </Tabs>
 
-        {mode === "mic" && stage === "review" && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border bg-card p-5"
-          >
-            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-              Tizim yozib olgan javob
+      {mode === "text" && (
+        <>
+          <fieldset className="mt-8">
+            <legend className="text-lg font-bold">Javobda nima bor?</legend>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Mazmunini baholang. Boladan aynan bir xil jumla kutilmaydi.
+            </p>
+            <div className="mt-3 divide-y rounded-lg border bg-card">
+              {passage.inferenceRubric.map((criterion) => (
+                <label
+                  key={criterion}
+                  className="flex min-h-12 cursor-pointer items-center gap-3 px-4 py-2 hover:bg-muted has-checked:bg-accent"
+                >
+                  <input
+                    type="checkbox"
+                    className="size-4 shrink-0"
+                    checked={met.includes(criterion)}
+                    onChange={(e) =>
+                      setMet(
+                        e.target.checked ? [...met, criterion] : met.filter((m) => m !== criterion),
+                      )
+                    }
+                  />
+                  {criterion}
+                </label>
+              ))}
             </div>
-            {transcribeError && <p className="mb-2 text-sm text-danger">{transcribeError}</p>}
-            <textarea
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              className="w-full min-h-[80px] rounded-lg border bg-background p-3 text-sm"
-            />
-          </motion.div>
-        )}
-      </div>
-
-      {(stage === "review" || mode === "text") && (
-        <div className="mt-6 rounded-2xl border bg-card p-5">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mb-3">
-            Baholash mezonlari
-          </div>
-          <ul className="space-y-2">
-            {profile.inferenceCriteria.map((c) => (
-              <li
-                key={c.id}
-                className="flex items-start gap-3 rounded-lg px-3 py-2"
-                style={{
-                  background: c.detected ? "var(--success-soft)" : "var(--danger-soft)",
-                }}
-              >
-                <CheckCircle2
-                  className="h-4 w-4 mt-0.5"
-                  style={{ color: c.detected ? "var(--success)" : "var(--danger)" }}
-                />
-                <span className="text-sm">{c.text}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs text-muted-foreground mt-3">
-            Javob mazmuni baholanadi. Boladan aynan bir xil jumla kutilmaydi.
-          </p>
-        </div>
+          </fieldset>
+          <Button size="lg" className="mt-8" onClick={submit}>
+            Natijani ko‘rish <ArrowRight aria-hidden />
+          </Button>
+        </>
       )}
-
-      <div className="mt-8 flex justify-end">
-        <button
-          onClick={submit}
-          disabled={mode === "mic" && stage !== "review"}
-          className="inline-flex items-center gap-2 rounded-full bg-navy text-white px-6 py-3 font-medium hover:opacity-90 disabled:opacity-50"
-        >
-          Natijani ko‘rish <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
     </div>
   );
 }

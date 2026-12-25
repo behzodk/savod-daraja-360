@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { AssessmentResult, DemoProfileId, PassageWord } from "./types";
-import { demoProfiles, passages } from "./data";
+import { demoProfiles, passages, students } from "./data";
 
 interface DraftAssessment {
   studentId: string;
@@ -17,8 +17,10 @@ interface DraftAssessment {
 interface SavodState {
   draft: DraftAssessment;
   results: AssessmentResult[];
+  notes: Record<string, string>;
   setDraft: (d: Partial<DraftAssessment>) => void;
-  resetDraft: () => void;
+  startDraft: () => void;
+  setNote: (studentId: string, note: string) => void;
   saveResult: (r: AssessmentResult) => void;
 }
 
@@ -33,11 +35,24 @@ export const useSavod = create<SavodState>()(
     (set) => ({
       draft: defaultDraft,
       results: [],
+      notes: {},
       setDraft: (d) => set((s) => ({ draft: { ...s.draft, ...d } })),
-      resetDraft: () => set({ draft: defaultDraft }),
-      saveResult: (r) => set((s) => ({ results: [r, ...s.results.filter((x) => x.id !== r.id)] })),
+      // Keeps the chosen student and passage, drops everything recorded for the previous child.
+      startDraft: () =>
+        set(({ draft: { studentId, passageId } }) => {
+          const need = students.find((s) => s.id === studentId)?.profile;
+          const demo = demoProfiles.find((p) => p.profile === need) ?? demoProfiles[0];
+          return { draft: { studentId, passageId, demoProfileId: demo.id } };
+        }),
+      setNote: (studentId, note) => set((s) => ({ notes: { ...s.notes, [studentId]: note } })),
+      saveResult: (r) =>
+        set((s) => ({
+          results: s.results.some((x) => x.id === r.id)
+            ? s.results.map((x) => (x.id === r.id ? r : x))
+            : [r, ...s.results],
+        })),
     }),
-    { name: "savod360-state", version: 1 },
+    { name: "savod360-state", version: 1, skipHydration: true },
   ),
 );
 
@@ -89,7 +104,8 @@ export function buildAssessmentFromProfile(
     inferenceTranscript: profile.inferenceTranscript,
     inferenceCriteria: profile.inferenceCriteria,
     scores: profile.scores,
-    diagnosis: profile.diagnosis,
+    // Demo texts open with the demo pupil's first name.
+    diagnosis: profile.diagnosis.replace(/^\S+/, studentName.split(" ")[0]),
     recommendation: profile.recommendation,
     profile: profile.profile,
   };

@@ -1,11 +1,5 @@
 export type WordStatus =
-  | "unread"
-  | "current"
-  | "correct"
-  | "omitted"
-  | "substituted"
-  | "hesitation"
-  | "repeated";
+  "unread" | "current" | "correct" | "omitted" | "substituted" | "hesitation" | "repeated";
 
 export interface PassageWord {
   id: string;
@@ -102,6 +96,8 @@ export interface AssessmentResult {
   diagnosis: string;
   recommendation: string;
   profile: ProfileNeed;
+  teacherVerdict?: "agree" | "partial" | "edit";
+  teacherNote?: string;
 }
 
 export type DemoProfileId = "fluent_low_comp" | "slow_high_comp" | "decoding_hard";

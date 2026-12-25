@@ -1,15 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
-export function SavodLogo({ className = "" }: { className?: string }) {
+export function SavodLogo() {
   return (
-    <Link
-      to="/"
-      className={`flex items-center gap-2 font-display font-bold text-navy ${className}`}
-    >
-      <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy">
-        <span className="text-[10px] font-semibold tracking-tight">360</span>
-      </span>
-      <span className="text-lg tracking-tight">Savod<span className="text-info">360</span></span>
+    <Link to="/" className="shrink-0 text-xl font-extrabold tracking-tight">
+      Savod<span className="marker ml-0.5">360</span>
     </Link>
   );
 }

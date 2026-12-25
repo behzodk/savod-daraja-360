@@ -17,8 +17,8 @@ import { Route as AssessmentRetellingRouteImport } from './routes/assessment.ret
 import { Route as AssessmentResultRouteImport } from './routes/assessment.result'
 import { Route as AssessmentReadingRouteImport } from './routes/assessment.reading'
 import { Route as AssessmentQuestionRouteImport } from './routes/assessment.question'
-import { Route as AppStudentsRouteImport } from './routes/_app.students'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppStudentsIndexRouteImport } from './routes/_app.students.index'
 import { Route as AppStudentsIdRouteImport } from './routes/_app.students.$id'
 
 const AssessmentRoute = AssessmentRouteImport.update({
@@ -60,45 +60,45 @@ const AssessmentQuestionRoute = AssessmentQuestionRouteImport.update({
   path: '/question',
   getParentRoute: () => AssessmentRoute,
 } as any)
-const AppStudentsRoute = AppStudentsRouteImport.update({
-  id: '/students',
-  path: '/students',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppStudentsIndexRoute = AppStudentsIndexRouteImport.update({
+  id: '/students/',
+  path: '/students/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStudentsIdRoute = AppStudentsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AppStudentsRoute,
+  id: '/students/$id',
+  path: '/students/$id',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRouteWithChildren
   '/dashboard': typeof AppDashboardRoute
-  '/students': typeof AppStudentsRouteWithChildren
   '/assessment/question': typeof AssessmentQuestionRoute
   '/assessment/reading': typeof AssessmentReadingRoute
   '/assessment/result': typeof AssessmentResultRoute
   '/assessment/retelling': typeof AssessmentRetellingRoute
   '/assessment/setup': typeof AssessmentSetupRoute
   '/students/$id': typeof AppStudentsIdRoute
+  '/students/': typeof AppStudentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assessment': typeof AssessmentRouteWithChildren
   '/dashboard': typeof AppDashboardRoute
-  '/students': typeof AppStudentsRouteWithChildren
   '/assessment/question': typeof AssessmentQuestionRoute
   '/assessment/reading': typeof AssessmentReadingRoute
   '/assessment/result': typeof AssessmentResultRoute
   '/assessment/retelling': typeof AssessmentRetellingRoute
   '/assessment/setup': typeof AssessmentSetupRoute
   '/students/$id': typeof AppStudentsIdRoute
+  '/students': typeof AppStudentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,13 +106,13 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/assessment': typeof AssessmentRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRoute
-  '/_app/students': typeof AppStudentsRouteWithChildren
   '/assessment/question': typeof AssessmentQuestionRoute
   '/assessment/reading': typeof AssessmentReadingRoute
   '/assessment/result': typeof AssessmentResultRoute
   '/assessment/retelling': typeof AssessmentRetellingRoute
   '/assessment/setup': typeof AssessmentSetupRoute
   '/_app/students/$id': typeof AppStudentsIdRoute
+  '/_app/students/': typeof AppStudentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,38 +120,38 @@ export interface FileRouteTypes {
     | '/'
     | '/assessment'
     | '/dashboard'
-    | '/students'
     | '/assessment/question'
     | '/assessment/reading'
     | '/assessment/result'
     | '/assessment/retelling'
     | '/assessment/setup'
     | '/students/$id'
+    | '/students/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/assessment'
     | '/dashboard'
-    | '/students'
     | '/assessment/question'
     | '/assessment/reading'
     | '/assessment/result'
     | '/assessment/retelling'
     | '/assessment/setup'
     | '/students/$id'
+    | '/students'
   id:
     | '__root__'
     | '/'
     | '/_app'
     | '/assessment'
     | '/_app/dashboard'
-    | '/_app/students'
     | '/assessment/question'
     | '/assessment/reading'
     | '/assessment/result'
     | '/assessment/retelling'
     | '/assessment/setup'
     | '/_app/students/$id'
+    | '/_app/students/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -218,13 +218,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssessmentQuestionRouteImport
       parentRoute: typeof AssessmentRoute
     }
-    '/_app/students': {
-      id: '/_app/students'
-      path: '/students'
-      fullPath: '/students'
-      preLoaderRoute: typeof AppStudentsRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/dashboard': {
       id: '/_app/dashboard'
       path: '/dashboard'
@@ -232,36 +225,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/students/': {
+      id: '/_app/students/'
+      path: '/students'
+      fullPath: '/students/'
+      preLoaderRoute: typeof AppStudentsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/students/$id': {
       id: '/_app/students/$id'
-      path: '/$id'
+      path: '/students/$id'
       fullPath: '/students/$id'
       preLoaderRoute: typeof AppStudentsIdRouteImport
-      parentRoute: typeof AppStudentsRoute
+      parentRoute: typeof AppRoute
     }
   }
 }
 
-interface AppStudentsRouteChildren {
-  AppStudentsIdRoute: typeof AppStudentsIdRoute
-}
-
-const AppStudentsRouteChildren: AppStudentsRouteChildren = {
-  AppStudentsIdRoute: AppStudentsIdRoute,
-}
-
-const AppStudentsRouteWithChildren = AppStudentsRoute._addFileChildren(
-  AppStudentsRouteChildren,
-)
-
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
-  AppStudentsRoute: typeof AppStudentsRouteWithChildren
+  AppStudentsIdRoute: typeof AppStudentsIdRoute
+  AppStudentsIndexRoute: typeof AppStudentsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
-  AppStudentsRoute: AppStudentsRouteWithChildren,
+  AppStudentsIdRoute: AppStudentsIdRoute,
+  AppStudentsIndexRoute: AppStudentsIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

@@ -1,11 +1,25 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Mic, Pause, Play, RotateCcw, Square, ChevronRight, AlertTriangle } from "lucide-react";
+import { ArrowRight, Mic, Pause, Play, RotateCcw, Square } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { students, passages } from "@/lib/savod/data";
 import { useSavod } from "@/lib/savod/store";
 import type { PassageWord, WordStatus } from "@/lib/savod/types";
 import { AudioWaveform } from "@/components/savod/AudioWaveform";
+import { Notice } from "@/components/savod/Notice";
+import { ReadingPassage } from "@/components/savod/ReadingPassage";
+import { Working } from "@/components/savod/Working";
 import { transcribeAudio } from "@/lib/savod/speech.functions";
 import { alignTranscript } from "@/lib/savod/align";
 
@@ -36,6 +50,7 @@ function Reading() {
   const [countdown, setCountdown] = useState(3);
   const [micError, setMicError] = useState<string | null>(null);
   const [transcribeError, setTranscribeError] = useState<string | null>(null);
+  const [restartOpen, setRestartOpen] = useState(false);
   const [words, setWords] = useState<PassageWord[]>(() => emptyWords(passage.id, passage.words));
   const [wordsPerMinute, setWordsPerMinute] = useState(0);
 
@@ -62,6 +77,15 @@ function Reading() {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [phase]);
+
+  const releaseMic = () => {
+    audioCtxRef.current?.close().catch(() => {});
+    audioCtxRef.current = null;
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  };
+
+  useEffect(() => releaseMic, []);
 
   // Requests the mic and starts the live level meter, without starting the recorder yet.
   const acquireMic = async (): Promise<boolean> => {
@@ -194,7 +218,7 @@ function Reading() {
     } catch (err) {
       console.error(err);
       setTranscribeError(
-        err instanceof Error ? err.message : "Nutqni tanib bo‘lish muvaffaqiyatsiz tugadi.",
+        "Nutqni matnga aylantirib bo‘lmadi. Yozuv saqlanib turibdi, qayta urinib ko‘ring.",
       );
     }
     setPhase("done");
@@ -204,10 +228,7 @@ function Reading() {
     if (rafRef.current) cancelAnimationFrame(rafRef.current);
     setPhase("processing");
     const blob = await stopRecorder();
-    audioCtxRef.current?.close().catch(() => {});
-    audioCtxRef.current = null;
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
+    releaseMic();
 
     if (!blob || blob.size < 1000) {
       setTranscribeError("Ovoz yozib olinmadi. Mikrofonni tekshirib, qaytadan urining.");
@@ -223,180 +244,166 @@ function Reading() {
   };
 
   const restart = () => {
-    if (confirm("Baholashni qaytadan boshlaysizmi?")) {
-      setWords(emptyWords(passage.id, passage.words));
-      setElapsed(0);
-      setWordsPerMinute(0);
-      setTranscribeError(null);
-      lastBlobRef.current = null;
-      setPhase("instructions");
-    }
+    releaseMic();
+    recorderRef.current = null;
+    pauseStartRef.current = null;
+    setWords(emptyWords(passage.id, passage.words));
+    setElapsed(0);
+    setWordsPerMinute(0);
+    setTranscribeError(null);
+    lastBlobRef.current = null;
+    setPhase("instructions");
   };
+
+  const goToRetelling = () => navigate({ to: "/assessment/retelling" });
+  const countOf = (status: WordStatus) => words.filter((w) => w.status === status).length;
 
   const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
   const ss = String(Math.floor(elapsed % 60)).padStart(2, "0");
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col">
-      {/* Sub-header */}
-      <div className="border-b bg-card">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <div className="text-muted-foreground">
-            <span className="font-medium text-foreground">{student.name}</span> · {passage.title}
-          </div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">
-            1-bosqich: Ovoz chiqarib o‘qish · 1 / 3
-          </div>
-        </div>
-      </div>
-
+    <>
       {phase === "instructions" && (
-        <div className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
-          <Mic className="h-16 w-16 text-info" />
-          <h2 className="mt-6 font-display text-3xl font-bold tracking-tight max-w-2xl">
+        <div className="m-auto max-w-2xl px-4 py-12 text-center sm:px-6">
+          <p className="text-muted-foreground">
+            {student.name}, “{passage.title}”
+          </p>
+          <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
             Matnni odatdagi tezligingizda ovoz chiqarib o‘qing.
-          </h2>
-          <p className="mt-3 text-muted-foreground max-w-xl">
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
             Xato qilsangiz, to‘xtamang. O‘qishni davom ettiring.
           </p>
           {micError && (
-            <div className="mt-5 max-w-md rounded-lg bg-danger-soft text-danger px-4 py-3 text-sm">
+            <Notice tone="help" className="mt-6">
               {micError}
-            </div>
+            </Notice>
           )}
-          <button
-            onClick={startCountdown}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy text-white px-6 py-3 font-medium hover:opacity-90"
-          >
-            <Mic className="h-4 w-4" /> O‘qishni boshlash
-          </button>
+          <Button size="lg" onClick={startCountdown} className="mt-8 h-14 px-8 text-lg">
+            <Mic aria-hidden /> O‘qishni boshlash
+          </Button>
+          <div className="mt-3">
+            <Button variant="link" onClick={goToRetelling}>
+              Mikrofonsiz davom etish (namuna natija bilan)
+            </Button>
+          </div>
         </div>
       )}
 
       {phase === "countdown" && (
-        <div className="flex-1 flex flex-col items-center justify-center px-6 py-16">
-          <motion.div
+        <div role="status" className="m-auto text-center">
+          <div
             key={countdown}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="font-display text-8xl font-bold tracking-tight text-navy"
+            className="text-9xl font-extrabold tabular-nums motion-safe:animate-in motion-safe:zoom-in-75 motion-safe:fade-in"
           >
-            {countdown}
-          </motion.div>
-          <p className="mt-6 text-muted-foreground">Tayyorlaning…</p>
+            {Math.max(1, countdown)}
+          </div>
+          <p className="mt-4 text-lg text-muted-foreground">Tayyorlaning</p>
         </div>
       )}
 
       {(phase === "active" || phase === "paused") && (
         <>
-          <div className="flex-1 flex items-center justify-center px-6 py-12">
-            <div className="w-full max-w-3xl mx-auto reading-text leading-loose text-foreground/90 select-none">
-              {passage.text}
-            </div>
+          <div className="mx-auto flex max-w-4xl flex-1 items-center px-4 py-8 sm:px-6">
+            <h1 className="sr-only">{passage.title}</h1>
+            <p className="reading-text text-2xl sm:text-3xl sm:leading-[2]">{passage.text}</p>
           </div>
 
-          {/* Bottom metrics */}
-          <div className="border-t bg-card">
-            <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center gap-6">
-              <Metric label="Vaqt" value={`${mm}:${ss}`} />
-
-              <div className="ml-auto flex items-center gap-2">
-                <AudioWaveform level={level} active={phase === "active"} bars={20} />
-                <button
-                  onClick={togglePause}
-                  className="rounded-full border p-2 hover:bg-muted"
-                  aria-label="Pauza"
-                >
-                  {phase === "active" ? (
-                    <Pause className="h-4 w-4" />
-                  ) : (
-                    <Play className="h-4 w-4" />
-                  )}
-                </button>
-                <button
-                  onClick={restart}
-                  className="rounded-full border p-2 hover:bg-muted"
-                  aria-label="Qayta boshlash"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={finishReading}
-                  className="inline-flex items-center gap-2 rounded-full bg-danger text-white px-4 py-2 text-sm hover:opacity-90"
-                >
-                  <Square className="h-4 w-4" /> Tugatish
-                </button>
+          <div className="sticky bottom-0 border-t bg-card">
+            <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 sm:px-6">
+              <div className="mr-auto text-2xl font-bold tabular-nums">
+                <span className="sr-only">Vaqt: </span>
+                {mm}:{ss}
               </div>
+              <div className="hidden w-40 sm:block">
+                <AudioWaveform level={level} active={phase === "active"} bars={20} />
+              </div>
+              <AlertDialog
+                open={restartOpen}
+                onOpenChange={(open) => {
+                  if (open && phase === "active") togglePause();
+                  setRestartOpen(open);
+                }}
+              >
+                <AlertDialogTrigger asChild>
+                  <Button variant="outline" size="icon" aria-label="Qayta boshlash">
+                    <RotateCcw aria-hidden />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>O‘qishni qaytadan boshlaysizmi?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Hozirgi yozuv o‘chiriladi. O‘qish pauzada turibdi.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Bekor qilish</AlertDialogCancel>
+                    <AlertDialogAction onClick={restart}>Qaytadan boshlash</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={togglePause}
+                aria-label={phase === "active" ? "Pauza" : "Davom ettirish"}
+              >
+                {phase === "active" ? <Pause aria-hidden /> : <Play aria-hidden />}
+              </Button>
+              <Button onClick={finishReading}>
+                <Square aria-hidden /> Tugatish
+              </Button>
             </div>
           </div>
         </>
       )}
 
-      {phase === "processing" && (
-        <div className="flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="inline-block h-10 w-10 rounded-full border-4 border-info/30 border-t-info animate-spin" />
-          <h2 className="mt-6 font-display text-2xl font-bold">Nutq matnga aylantirilmoqda</h2>
-          <p className="mt-2 text-muted-foreground">Bir necha soniya kuting…</p>
-        </div>
-      )}
+      {phase === "processing" && <Working title="Nutq matnga aylantirilmoqda" />}
 
       {phase === "done" && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex-1 flex flex-col items-center justify-center px-6 py-12"
-        >
-          <div className="max-w-2xl w-full rounded-2xl border bg-card p-8 text-center">
-            <h2 className="font-display text-2xl font-bold">O‘qish bosqichi yakunlandi</h2>
-
-            {transcribeError ? (
-              <div className="mt-5 rounded-lg bg-danger-soft text-danger px-4 py-3 text-sm flex items-start gap-2 text-left">
-                <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
-                <div>
-                  <p>{transcribeError}</p>
-                  {lastBlobRef.current && (
-                    <button onClick={retryTranscription} className="mt-2 underline font-medium">
-                      Qayta urinib ko‘rish
-                    </button>
-                  )}
-                </div>
+        <div className="m-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+          <h1 className="text-3xl font-bold">O‘qish bosqichi yakunlandi</h1>
+          {transcribeError ? (
+            <Notice tone="help" className="mt-6">
+              {transcribeError}
+            </Notice>
+          ) : (
+            <>
+              <p className="mt-3 text-lg text-muted-foreground">
+                {countOf("correct")} ta so‘z to‘g‘ri o‘qildi, {countOf("omitted")} ta tashlab
+                ketildi, {countOf("substituted")} ta ehtimol almashtirildi. Taxminiy tezlik:{" "}
+                {wordsPerMinute} so‘z/min.
+              </p>
+              <div className="mt-6 rounded-lg border bg-card p-5 sm:p-6">
+                <ReadingPassage words={words} />
               </div>
-            ) : (
-              <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                <li>
-                  {words.filter((w) => w.status === "correct").length} ta so‘z to‘g‘ri o‘qildi
-                </li>
-                <li>
-                  {words.filter((w) => w.status === "omitted").length} ta so‘z tashlab ketilgan
-                </li>
-                <li>
-                  {words.filter((w) => w.status === "substituted").length} ta ehtimoliy almashtirish
-                </li>
-                <li>Taxminiy tezlik: {wordsPerMinute} so‘z/min</li>
-              </ul>
+            </>
+          )}
+          <p className="mt-6 text-sm text-muted-foreground">
+            Yakuniy natija uchala bosqich tugagandan keyin ko‘rsatiladi.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {transcribeError && lastBlobRef.current && (
+              <Button size="lg" onClick={retryTranscription}>
+                Qayta urinib ko‘rish
+              </Button>
             )}
-
-            <p className="mt-6 text-xs text-muted-foreground">
-              Yakuniy natija uchala bosqich tugagandan keyin ko‘rsatiladi.
-            </p>
-            <button
-              onClick={() => navigate({ to: "/assessment/retelling" })}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy text-white px-6 py-3 font-medium hover:opacity-90"
+            {transcribeError && !lastBlobRef.current && (
+              <Button size="lg" onClick={restart}>
+                Qaytadan o‘qish
+              </Button>
+            )}
+            <Button
+              size="lg"
+              variant={transcribeError ? "outline" : "default"}
+              onClick={goToRetelling}
             >
-              Qayta hikoyaga o‘tish <ChevronRight className="h-4 w-4" />
-            </button>
+              Qayta hikoyaga o‘tish <ArrowRight aria-hidden />
+            </Button>
           </div>
-        </motion.div>
+        </div>
       )}
-    </div>
-  );
-}
-
-function Metric({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</div>
-      <div className="text-lg font-display font-semibold tabular-nums">{value}</div>
-    </div>
+    </>
   );
 }
