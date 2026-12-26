@@ -1,0 +1,1123 @@
+{
+  "note": "Real ElevenLabs scribe_v1 responses, 2026-12-26. Synthetic Turkish system voice reading Uzbek; not a child, so not evidence of accuracy with children.",
+  "passage": "Akmal maktabga ketayotganda daftarini uyda qoldirganini esladi. U tezda ortiga qaytdi. Daftarini olib chiqquncha avtobus ketib qoldi. Akmal maktabga piyoda borishga majbur bo‘ldi. Ertasi kuni u sumkasini uydan chiqishdan oldin tekshirdi.",
+  "readings": {
+    "perfect": {
+      "spoken": "Read exactly as written",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.54,
+          "confidence": 0.99
+        },
+        {
+          "text": "maktabga",
+          "start": 0.6,
+          "end": 1.26,
+          "confidence": 1
+        },
+        {
+          "text": "ketayotganda",
+          "start": 1.34,
+          "end": 2.4,
+          "confidence": 1
+        },
+        {
+          "text": "daftarini",
+          "start": 2.46,
+          "end": 3.16,
+          "confidence": 0.942
+        },
+        {
+          "text": "uyda",
+          "start": 3.22,
+          "end": 3.56,
+          "confidence": 1
+        },
+        {
+          "text": "qoldirganini",
+          "start": 3.62,
+          "end": 4.44,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 4.5,
+          "end": 5.04,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 5.36,
+          "end": 5.42,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 5.52,
+          "end": 5.86,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 5.94,
+          "end": 6.42,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 6.48,
+          "end": 7.08,
+          "confidence": 0.914
+        },
+        {
+          "text": "Daftarini",
+          "start": 7.42,
+          "end": 8.119,
+          "confidence": 0.763
+        },
+        {
+          "text": "olib",
+          "start": 8.2,
+          "end": 8.52,
+          "confidence": 1
+        },
+        {
+          "text": "chiqquncha",
+          "start": 8.54,
+          "end": 9.22,
+          "confidence": 0.951
+        },
+        {
+          "text": "avtobus",
+          "start": 9.28,
+          "end": 9.88,
+          "confidence": 1
+        },
+        {
+          "text": "ketib",
+          "start": 9.94,
+          "end": 10.32,
+          "confidence": 1
+        },
+        {
+          "text": "qoldi.",
+          "start": 10.38,
+          "end": 10.78,
+          "confidence": 1
+        },
+        {
+          "text": "Akmal",
+          "start": 11.12,
+          "end": 11.6,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga",
+          "start": 11.66,
+          "end": 12.32,
+          "confidence": 1
+        },
+        {
+          "text": "piyoda",
+          "start": 12.4,
+          "end": 12.8,
+          "confidence": 1
+        },
+        {
+          "text": "borishga",
+          "start": 12.86,
+          "end": 13.38,
+          "confidence": 1
+        },
+        {
+          "text": "majbur",
+          "start": 13.46,
+          "end": 13.94,
+          "confidence": 1
+        },
+        {
+          "text": "bo'ldi.",
+          "start": 13.98,
+          "end": 14.38,
+          "confidence": 1
+        },
+        {
+          "text": "Ertasi",
+          "start": 14.68,
+          "end": 15.26,
+          "confidence": 1
+        },
+        {
+          "text": "kuni",
+          "start": 15.34,
+          "end": 15.58,
+          "confidence": 1
+        },
+        {
+          "text": "u",
+          "start": 15.62,
+          "end": 15.74,
+          "confidence": 1
+        },
+        {
+          "text": "sumkasini",
+          "start": 15.82,
+          "end": 16.54,
+          "confidence": 0.97
+        },
+        {
+          "text": "uydan",
+          "start": 16.64,
+          "end": 17,
+          "confidence": 1
+        },
+        {
+          "text": "chiqishdan",
+          "start": 17.08,
+          "end": 17.74,
+          "confidence": 1
+        },
+        {
+          "text": "oldin",
+          "start": 17.86,
+          "end": 18.16,
+          "confidence": 1
+        },
+        {
+          "text": "tekshirdi.",
+          "start": 18.24,
+          "end": 18.9,
+          "confidence": 1
+        }
+      ]
+    },
+    "errors": {
+      "spoken": "ketganda for ketayotganda; uyda skipped; avtobusni for avtobus; sumkani for sumkasini",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.54,
+          "confidence": 0.99
+        },
+        {
+          "text": "maktabga",
+          "start": 0.6,
+          "end": 1.26,
+          "confidence": 1
+        },
+        {
+          "text": "ketganda",
+          "start": 1.34,
+          "end": 2.02,
+          "confidence": 1
+        },
+        {
+          "text": "daftarini",
+          "start": 2.1,
+          "end": 2.82,
+          "confidence": 0.98
+        },
+        {
+          "text": "qoldirganini",
+          "start": 2.88,
+          "end": 3.72,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 3.76,
+          "end": 4.3,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 4.62,
+          "end": 4.68,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 4.78,
+          "end": 5.12,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 5.2,
+          "end": 5.68,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 5.74,
+          "end": 6.34,
+          "confidence": 0.887
+        },
+        {
+          "text": "Daftarini",
+          "start": 6.7,
+          "end": 7.38,
+          "confidence": 0.657
+        },
+        {
+          "text": "olib",
+          "start": 7.46,
+          "end": 7.78,
+          "confidence": 1
+        },
+        {
+          "text": "chiqquncha",
+          "start": 7.82,
+          "end": 8.48,
+          "confidence": 0.98
+        },
+        {
+          "text": "avtobusni",
+          "start": 8.58,
+          "end": 9.32,
+          "confidence": 0.99
+        },
+        {
+          "text": "ketib",
+          "start": 9.38,
+          "end": 9.76,
+          "confidence": 1
+        },
+        {
+          "text": "qoldi.",
+          "start": 9.82,
+          "end": 10.22,
+          "confidence": 1
+        },
+        {
+          "text": "Akmal",
+          "start": 10.56,
+          "end": 11.04,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga",
+          "start": 11.1,
+          "end": 11.8,
+          "confidence": 1
+        },
+        {
+          "text": "piyoda",
+          "start": 11.84,
+          "end": 12.26,
+          "confidence": 1
+        },
+        {
+          "text": "borishga",
+          "start": 12.3,
+          "end": 12.82,
+          "confidence": 1
+        },
+        {
+          "text": "majbur",
+          "start": 12.9,
+          "end": 13.38,
+          "confidence": 1
+        },
+        {
+          "text": "bo'ldi.",
+          "start": 13.42,
+          "end": 13.82,
+          "confidence": 1
+        },
+        {
+          "text": "Ertasi",
+          "start": 14.12,
+          "end": 14.74,
+          "confidence": 1
+        },
+        {
+          "text": "kuni",
+          "start": 14.8,
+          "end": 15.04,
+          "confidence": 1
+        },
+        {
+          "text": "u",
+          "start": 15.08,
+          "end": 15.18,
+          "confidence": 1
+        },
+        {
+          "text": "sumkani",
+          "start": 15.28,
+          "end": 15.78,
+          "confidence": 0.779
+        },
+        {
+          "text": "uydan",
+          "start": 15.88,
+          "end": 16.26,
+          "confidence": 1
+        },
+        {
+          "text": "chiqishdan",
+          "start": 16.34,
+          "end": 17,
+          "confidence": 1
+        },
+        {
+          "text": "oldin",
+          "start": 17.12,
+          "end": 17.44,
+          "confidence": 1
+        },
+        {
+          "text": "tekshirdi.",
+          "start": 17.5,
+          "end": 18.16,
+          "confidence": 1
+        }
+      ]
+    },
+    "nonsense_word": {
+      "spoken": "avtokus for avtobus; piyola for piyoda",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.54,
+          "confidence": 0.99
+        },
+        {
+          "text": "maktabga",
+          "start": 0.6,
+          "end": 1.26,
+          "confidence": 1
+        },
+        {
+          "text": "ketayotganda",
+          "start": 1.34,
+          "end": 2.4,
+          "confidence": 1
+        },
+        {
+          "text": "daftarini",
+          "start": 2.46,
+          "end": 3.16,
+          "confidence": 0.923
+        },
+        {
+          "text": "uyda",
+          "start": 3.22,
+          "end": 3.56,
+          "confidence": 1
+        },
+        {
+          "text": "qoldirganini",
+          "start": 3.62,
+          "end": 4.44,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 4.5,
+          "end": 5.04,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 5.36,
+          "end": 5.42,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 5.52,
+          "end": 5.86,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 5.94,
+          "end": 6.42,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 6.48,
+          "end": 7.08,
+          "confidence": 0.932
+        },
+        {
+          "text": "Daftarini",
+          "start": 7.42,
+          "end": 8.119,
+          "confidence": 0.887
+        },
+        {
+          "text": "olib",
+          "start": 8.2,
+          "end": 8.52,
+          "confidence": 1
+        },
+        {
+          "text": "chiqquncha",
+          "start": 8.54,
+          "end": 9.22,
+          "confidence": 0.905
+        },
+        {
+          "text": "avtobus",
+          "start": 9.3,
+          "end": 9.94,
+          "confidence": 1
+        },
+        {
+          "text": "ketib",
+          "start": 10,
+          "end": 10.38,
+          "confidence": 1
+        },
+        {
+          "text": "qoldi.",
+          "start": 10.44,
+          "end": 10.84,
+          "confidence": 1
+        },
+        {
+          "text": "Akmal",
+          "start": 11.18,
+          "end": 11.66,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga",
+          "start": 11.72,
+          "end": 12.38,
+          "confidence": 1
+        },
+        {
+          "text": "piyoda",
+          "start": 12.46,
+          "end": 12.84,
+          "confidence": 0.961
+        },
+        {
+          "text": "borishga",
+          "start": 12.9,
+          "end": 13.42,
+          "confidence": 1
+        },
+        {
+          "text": "majbur",
+          "start": 13.5,
+          "end": 13.96,
+          "confidence": 1
+        },
+        {
+          "text": "bo'ldi.",
+          "start": 14.02,
+          "end": 14.42,
+          "confidence": 1
+        },
+        {
+          "text": "Ertasi",
+          "start": 14.72,
+          "end": 15.3,
+          "confidence": 1
+        },
+        {
+          "text": "kuni",
+          "start": 15.38,
+          "end": 15.62,
+          "confidence": 1
+        },
+        {
+          "text": "u",
+          "start": 15.66,
+          "end": 15.78,
+          "confidence": 1
+        },
+        {
+          "text": "sunkasini",
+          "start": 15.88,
+          "end": 16.58,
+          "confidence": 0.932
+        },
+        {
+          "text": "uydan",
+          "start": 16.62,
+          "end": 17.04,
+          "confidence": 1
+        },
+        {
+          "text": "chiqishdan",
+          "start": 17.12,
+          "end": 17.78,
+          "confidence": 1
+        },
+        {
+          "text": "oldin",
+          "start": 17.9,
+          "end": 18.2,
+          "confidence": 1
+        },
+        {
+          "text": "tekshirdi.",
+          "start": 18.28,
+          "end": 18.94,
+          "confidence": 1
+        }
+      ]
+    },
+    "repeats": {
+      "spoken": "mak- before maktabga; daftarini twice; chiq- before chiqquncha",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.54,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga",
+          "start": 0.6,
+          "end": 1.56,
+          "confidence": 0.896
+        },
+        {
+          "text": "ketayotganda",
+          "start": 1.64,
+          "end": 2.68,
+          "confidence": 1
+        },
+        {
+          "text": "daftarini,",
+          "start": 2.76,
+          "end": 3.42,
+          "confidence": 0.951
+        },
+        {
+          "text": "daftarini",
+          "start": 3.52,
+          "end": 4.22,
+          "confidence": 1
+        },
+        {
+          "text": "uyda",
+          "start": 4.28,
+          "end": 4.6,
+          "confidence": 1
+        },
+        {
+          "text": "qoldirganini",
+          "start": 4.66,
+          "end": 5.5,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 5.56,
+          "end": 6.08,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 6.4,
+          "end": 6.46,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 6.56,
+          "end": 6.92,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 6.98,
+          "end": 7.42,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 7.54,
+          "end": 8.119,
+          "confidence": 0.98
+        },
+        {
+          "text": "Daftarini",
+          "start": 8.48,
+          "end": 9.18,
+          "confidence": 0.844
+        },
+        {
+          "text": "olib",
+          "start": 9.24,
+          "end": 9.58,
+          "confidence": 1
+        },
+        {
+          "text": "chiq-chiqquncha",
+          "start": 9.6,
+          "end": 10.5,
+          "confidence": 0.914
+        },
+        {
+          "text": "avtobus",
+          "start": 10.6,
+          "end": 11.16,
+          "confidence": 1
+        },
+        {
+          "text": "ketib",
+          "start": 11.22,
+          "end": 11.6,
+          "confidence": 1
+        },
+        {
+          "text": "qoldi.",
+          "start": 11.66,
+          "end": 12.08,
+          "confidence": 1
+        },
+        {
+          "text": "Akmal",
+          "start": 12.4,
+          "end": 12.88,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga",
+          "start": 12.94,
+          "end": 13.6,
+          "confidence": 1
+        },
+        {
+          "text": "piyoda",
+          "start": 13.68,
+          "end": 14.1,
+          "confidence": 1
+        },
+        {
+          "text": "borishga",
+          "start": 14.14,
+          "end": 14.68,
+          "confidence": 1
+        },
+        {
+          "text": "majbur",
+          "start": 14.74,
+          "end": 15.22,
+          "confidence": 1
+        },
+        {
+          "text": "bo'ldi.",
+          "start": 15.26,
+          "end": 15.66,
+          "confidence": 1
+        },
+        {
+          "text": "Ertasi",
+          "start": 15.96,
+          "end": 16.54,
+          "confidence": 1
+        },
+        {
+          "text": "kuni",
+          "start": 16.64,
+          "end": 16.88,
+          "confidence": 1
+        },
+        {
+          "text": "u",
+          "start": 16.92,
+          "end": 17.02,
+          "confidence": 1
+        },
+        {
+          "text": "sunkasini",
+          "start": 17.12,
+          "end": 17.82,
+          "confidence": 0.932
+        },
+        {
+          "text": "uydan",
+          "start": 17.92,
+          "end": 18.28,
+          "confidence": 1
+        },
+        {
+          "text": "chiqishdan",
+          "start": 18.36,
+          "end": 19.02,
+          "confidence": 1
+        },
+        {
+          "text": "oldin",
+          "start": 19.14,
+          "end": 19.44,
+          "confidence": 1
+        },
+        {
+          "text": "tekshirdi.",
+          "start": 19.52,
+          "end": 20.18,
+          "confidence": 1
+        }
+      ]
+    },
+    "hesitant": {
+      "spoken": "Pauses of 2.5 s before ketayotganda, 3.5 s before chiqquncha, 1.8 s before piyoda",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.58,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga...",
+          "start": 0.64,
+          "end": 1.48,
+          "confidence": 0.97
+        },
+        {
+          "text": "ketayotganda",
+          "start": 4.56,
+          "end": 5.72,
+          "confidence": 0.961
+        },
+        {
+          "text": "daftarini",
+          "start": 5.78,
+          "end": 6.54,
+          "confidence": 0.951
+        },
+        {
+          "text": "uyda",
+          "start": 6.6,
+          "end": 6.92,
+          "confidence": 1
+        },
+        {
+          "text": "qoldirganini",
+          "start": 7.04,
+          "end": 7.96,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 8,
+          "end": 8.58,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 8.92,
+          "end": 9,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 9.12,
+          "end": 9.5,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 9.56,
+          "end": 10.06,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 10.16,
+          "end": 10.82,
+          "confidence": 0.97
+        },
+        {
+          "text": "Daftarini",
+          "start": 11.2,
+          "end": 11.96,
+          "confidence": 0.811
+        },
+        {
+          "text": "olib...",
+          "start": 12.02,
+          "end": 12.38,
+          "confidence": 1
+        },
+        {
+          "text": "chiqquncha",
+          "start": 16.6,
+          "end": 17.34,
+          "confidence": 0.923
+        },
+        {
+          "text": "avtobus",
+          "start": 17.42,
+          "end": 18.04,
+          "confidence": 1
+        },
+        {
+          "text": "ketib",
+          "start": 18.14,
+          "end": 18.5,
+          "confidence": 1
+        },
+        {
+          "text": "qoldi.",
+          "start": 18.6,
+          "end": 19.04,
+          "confidence": 1
+        },
+        {
+          "text": "Akmal",
+          "start": 19.4,
+          "end": 19.92,
+          "confidence": 1
+        },
+        {
+          "text": "maktabga...",
+          "start": 20,
+          "end": 20.82,
+          "confidence": 1
+        },
+        {
+          "text": "piyoda",
+          "start": 23.04,
+          "end": 23.48,
+          "confidence": 1
+        },
+        {
+          "text": "borishga",
+          "start": 23.54,
+          "end": 24.12,
+          "confidence": 1
+        },
+        {
+          "text": "majbur",
+          "start": 24.18,
+          "end": 24.72,
+          "confidence": 1
+        },
+        {
+          "text": "bo'ldi.",
+          "start": 24.76,
+          "end": 25.2,
+          "confidence": 1
+        },
+        {
+          "text": "Ertasi",
+          "start": 25.52,
+          "end": 26.16,
+          "confidence": 1
+        },
+        {
+          "text": "kuni",
+          "start": 26.26,
+          "end": 26.52,
+          "confidence": 1
+        },
+        {
+          "text": "u",
+          "start": 26.56,
+          "end": 26.68,
+          "confidence": 0.99
+        },
+        {
+          "text": "sumkasini",
+          "start": 26.78,
+          "end": 27.56,
+          "confidence": 1
+        },
+        {
+          "text": "uydan",
+          "start": 27.66,
+          "end": 28.06,
+          "confidence": 1
+        },
+        {
+          "text": "chiqishdan",
+          "start": 28.14,
+          "end": 28.86,
+          "confidence": 1
+        },
+        {
+          "text": "oldin",
+          "start": 28.98,
+          "end": 29.32,
+          "confidence": 1
+        },
+        {
+          "text": "tekshirdi.",
+          "start": 29.4,
+          "end": 30.14,
+          "confidence": 1
+        }
+      ]
+    },
+    "partial": {
+      "spoken": "Stopped after qaytdi (word 11)",
+      "words": [
+        {
+          "text": "Akmal",
+          "start": 0.06,
+          "end": 0.54,
+          "confidence": 0.99
+        },
+        {
+          "text": "maktabga",
+          "start": 0.6,
+          "end": 1.26,
+          "confidence": 1
+        },
+        {
+          "text": "ketayotganda",
+          "start": 1.34,
+          "end": 2.4,
+          "confidence": 1
+        },
+        {
+          "text": "daftarini",
+          "start": 2.46,
+          "end": 3.16,
+          "confidence": 0.99
+        },
+        {
+          "text": "uyda",
+          "start": 3.22,
+          "end": 3.56,
+          "confidence": 1
+        },
+        {
+          "text": "qoldirganini",
+          "start": 3.6,
+          "end": 4.44,
+          "confidence": 1
+        },
+        {
+          "text": "esladi.",
+          "start": 4.5,
+          "end": 5.04,
+          "confidence": 1
+        },
+        {
+          "text": "U",
+          "start": 5.36,
+          "end": 5.42,
+          "confidence": 1
+        },
+        {
+          "text": "tezda",
+          "start": 5.5,
+          "end": 5.86,
+          "confidence": 1
+        },
+        {
+          "text": "ortiga",
+          "start": 5.94,
+          "end": 6.38,
+          "confidence": 1
+        },
+        {
+          "text": "qaytdi.",
+          "start": 6.48,
+          "end": 7.06,
+          "confidence": 0.961
+        }
+      ]
+    },
+    "other": {
+      "spoken": "Unrelated talk",
+      "words": [
+        {
+          "text": "Bugun",
+          "start": 0.04,
+          "end": 0.36,
+          "confidence": 1
+        },
+        {
+          "text": "havo",
+          "start": 0.4,
+          "end": 0.68,
+          "confidence": 0.98
+        },
+        {
+          "text": "juda",
+          "start": 0.74,
+          "end": 1,
+          "confidence": 1
+        },
+        {
+          "text": "yaxshi.",
+          "start": 1.06,
+          "end": 1.54,
+          "confidence": 1
+        },
+        {
+          "text": "Bolalar",
+          "start": 1.86,
+          "end": 2.34,
+          "confidence": 1
+        },
+        {
+          "text": "bog'da",
+          "start": 2.4,
+          "end": 2.82,
+          "confidence": 1
+        },
+        {
+          "text": "to'p",
+          "start": 2.86,
+          "end": 3.12,
+          "confidence": 0.99
+        },
+        {
+          "text": "o'ynadilar",
+          "start": 3.18,
+          "end": 3.82,
+          "confidence": 1
+        },
+        {
+          "text": "va",
+          "start": 3.86,
+          "end": 3.96,
+          "confidence": 1
+        },
+        {
+          "text": "daraxt",
+          "start": 4.04,
+          "end": 4.52,
+          "confidence": 1
+        },
+        {
+          "text": "tagida",
+          "start": 4.58,
+          "end": 4.96,
+          "confidence": 1
+        },
+        {
+          "text": "dam",
+          "start": 5.02,
+          "end": 5.24,
+          "confidence": 0.99
+        },
+        {
+          "text": "oldilar.",
+          "start": 5.36,
+          "end": 5.98,
+          "confidence": 1
+        }
+      ]
+    },
+    "silence": {
+      "spoken": "8 s of silence",
+      "words": []
+    },
+    "noise": {
+      "spoken": "8 s of quiet noise",
+      "words": []
+    }
+  }
+}

@@ -9,173 +9,203 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AssessmentRouteImport } from './routes/assessment'
-import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AssessmentSetupRouteImport } from './routes/assessment.setup'
-import { Route as AssessmentRetellingRouteImport } from './routes/assessment.retelling'
-import { Route as AssessmentResultRouteImport } from './routes/assessment.result'
-import { Route as AssessmentReadingRouteImport } from './routes/assessment.reading'
-import { Route as AssessmentQuestionRouteImport } from './routes/assessment.question'
-import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
-import { Route as AppStudentsIndexRouteImport } from './routes/_app.students.index'
-import { Route as AppStudentsIdRouteImport } from './routes/_app.students.$id'
+import { Route as SpaceRouteImport } from './routes/$space'
+import { Route as ConfirmRouteImport } from './routes/confirm'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SpaceIndexRouteImport } from './routes/$space.index'
+import { Route as SpaceSettingsRouteImport } from './routes/$space.settings'
+import { Route as SpaceTextsRouteImport } from './routes/$space.texts'
+import { Route as SpaceListenStudentIdRouteImport } from './routes/$space.listen.$studentId'
+import { Route as SpaceRecordsIdRouteImport } from './routes/$space.records.$id'
+import { Route as SpaceStudentsIdRouteImport } from './routes/$space.students.$id'
 
-const AssessmentRoute = AssessmentRouteImport.update({
-  id: '/assessment',
-  path: '/assessment',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentSetupRoute = AssessmentSetupRouteImport.update({
-  id: '/setup',
-  path: '/setup',
-  getParentRoute: () => AssessmentRoute,
+const SpaceRoute = SpaceRouteImport.update({
+  id: '/$space',
+  path: '/$space',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentRetellingRoute = AssessmentRetellingRouteImport.update({
-  id: '/retelling',
-  path: '/retelling',
-  getParentRoute: () => AssessmentRoute,
+const ConfirmRoute = ConfirmRouteImport.update({
+  id: '/confirm',
+  path: '/confirm',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentResultRoute = AssessmentResultRouteImport.update({
-  id: '/result',
-  path: '/result',
-  getParentRoute: () => AssessmentRoute,
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentReadingRoute = AssessmentReadingRouteImport.update({
-  id: '/reading',
-  path: '/reading',
-  getParentRoute: () => AssessmentRoute,
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AssessmentQuestionRoute = AssessmentQuestionRouteImport.update({
-  id: '/question',
-  path: '/question',
-  getParentRoute: () => AssessmentRoute,
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AppRoute,
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppStudentsIndexRoute = AppStudentsIndexRouteImport.update({
-  id: '/students/',
-  path: '/students/',
-  getParentRoute: () => AppRoute,
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AppStudentsIdRoute = AppStudentsIdRouteImport.update({
+const SpaceIndexRoute = SpaceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SpaceRoute,
+} as any)
+const SpaceSettingsRoute = SpaceSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => SpaceRoute,
+} as any)
+const SpaceTextsRoute = SpaceTextsRouteImport.update({
+  id: '/texts',
+  path: '/texts',
+  getParentRoute: () => SpaceRoute,
+} as any)
+const SpaceListenStudentIdRoute = SpaceListenStudentIdRouteImport.update({
+  id: '/listen/$studentId',
+  path: '/listen/$studentId',
+  getParentRoute: () => SpaceRoute,
+} as any)
+const SpaceRecordsIdRoute = SpaceRecordsIdRouteImport.update({
+  id: '/records/$id',
+  path: '/records/$id',
+  getParentRoute: () => SpaceRoute,
+} as any)
+const SpaceStudentsIdRoute = SpaceStudentsIdRouteImport.update({
   id: '/students/$id',
   path: '/students/$id',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => SpaceRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/assessment': typeof AssessmentRouteWithChildren
-  '/dashboard': typeof AppDashboardRoute
-  '/assessment/question': typeof AssessmentQuestionRoute
-  '/assessment/reading': typeof AssessmentReadingRoute
-  '/assessment/result': typeof AssessmentResultRoute
-  '/assessment/retelling': typeof AssessmentRetellingRoute
-  '/assessment/setup': typeof AssessmentSetupRoute
-  '/students/$id': typeof AppStudentsIdRoute
-  '/students/': typeof AppStudentsIndexRoute
+  '/$space': typeof SpaceRouteWithChildren
+  '/confirm': typeof ConfirmRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/$space/settings': typeof SpaceSettingsRoute
+  '/$space/texts': typeof SpaceTextsRoute
+  '/$space/': typeof SpaceIndexRoute
+  '/$space/listen/$studentId': typeof SpaceListenStudentIdRoute
+  '/$space/records/$id': typeof SpaceRecordsIdRoute
+  '/$space/students/$id': typeof SpaceStudentsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/assessment': typeof AssessmentRouteWithChildren
-  '/dashboard': typeof AppDashboardRoute
-  '/assessment/question': typeof AssessmentQuestionRoute
-  '/assessment/reading': typeof AssessmentReadingRoute
-  '/assessment/result': typeof AssessmentResultRoute
-  '/assessment/retelling': typeof AssessmentRetellingRoute
-  '/assessment/setup': typeof AssessmentSetupRoute
-  '/students/$id': typeof AppStudentsIdRoute
-  '/students': typeof AppStudentsIndexRoute
+  '/confirm': typeof ConfirmRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/$space/settings': typeof SpaceSettingsRoute
+  '/$space/texts': typeof SpaceTextsRoute
+  '/$space': typeof SpaceIndexRoute
+  '/$space/listen/$studentId': typeof SpaceListenStudentIdRoute
+  '/$space/records/$id': typeof SpaceRecordsIdRoute
+  '/$space/students/$id': typeof SpaceStudentsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_app': typeof AppRouteWithChildren
-  '/assessment': typeof AssessmentRouteWithChildren
-  '/_app/dashboard': typeof AppDashboardRoute
-  '/assessment/question': typeof AssessmentQuestionRoute
-  '/assessment/reading': typeof AssessmentReadingRoute
-  '/assessment/result': typeof AssessmentResultRoute
-  '/assessment/retelling': typeof AssessmentRetellingRoute
-  '/assessment/setup': typeof AssessmentSetupRoute
-  '/_app/students/$id': typeof AppStudentsIdRoute
-  '/_app/students/': typeof AppStudentsIndexRoute
+  '/$space': typeof SpaceRouteWithChildren
+  '/confirm': typeof ConfirmRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/$space/settings': typeof SpaceSettingsRoute
+  '/$space/texts': typeof SpaceTextsRoute
+  '/$space/': typeof SpaceIndexRoute
+  '/$space/listen/$studentId': typeof SpaceListenStudentIdRoute
+  '/$space/records/$id': typeof SpaceRecordsIdRoute
+  '/$space/students/$id': typeof SpaceStudentsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/assessment'
-    | '/dashboard'
-    | '/assessment/question'
-    | '/assessment/reading'
-    | '/assessment/result'
-    | '/assessment/retelling'
-    | '/assessment/setup'
-    | '/students/$id'
-    | '/students/'
+    | '/$space'
+    | '/confirm'
+    | '/forgot-password'
+    | '/login'
+    | '/privacy'
+    | '/reset-password'
+    | '/signup'
+    | '/$space/settings'
+    | '/$space/texts'
+    | '/$space/'
+    | '/$space/listen/$studentId'
+    | '/$space/records/$id'
+    | '/$space/students/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/assessment'
-    | '/dashboard'
-    | '/assessment/question'
-    | '/assessment/reading'
-    | '/assessment/result'
-    | '/assessment/retelling'
-    | '/assessment/setup'
-    | '/students/$id'
-    | '/students'
+    | '/confirm'
+    | '/forgot-password'
+    | '/login'
+    | '/privacy'
+    | '/reset-password'
+    | '/signup'
+    | '/$space/settings'
+    | '/$space/texts'
+    | '/$space'
+    | '/$space/listen/$studentId'
+    | '/$space/records/$id'
+    | '/$space/students/$id'
   id:
     | '__root__'
     | '/'
-    | '/_app'
-    | '/assessment'
-    | '/_app/dashboard'
-    | '/assessment/question'
-    | '/assessment/reading'
-    | '/assessment/result'
-    | '/assessment/retelling'
-    | '/assessment/setup'
-    | '/_app/students/$id'
-    | '/_app/students/'
+    | '/$space'
+    | '/confirm'
+    | '/forgot-password'
+    | '/login'
+    | '/privacy'
+    | '/reset-password'
+    | '/signup'
+    | '/$space/settings'
+    | '/$space/texts'
+    | '/$space/'
+    | '/$space/listen/$studentId'
+    | '/$space/records/$id'
+    | '/$space/students/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AppRoute: typeof AppRouteWithChildren
-  AssessmentRoute: typeof AssessmentRouteWithChildren
+  SpaceRoute: typeof SpaceRouteWithChildren
+  ConfirmRoute: typeof ConfirmRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/assessment': {
-      id: '/assessment'
-      path: '/assessment'
-      fullPath: '/assessment'
-      preLoaderRoute: typeof AssessmentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -183,103 +213,129 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/assessment/setup': {
-      id: '/assessment/setup'
-      path: '/setup'
-      fullPath: '/assessment/setup'
-      preLoaderRoute: typeof AssessmentSetupRouteImport
-      parentRoute: typeof AssessmentRoute
+    '/$space': {
+      id: '/$space'
+      path: '/$space'
+      fullPath: '/$space'
+      preLoaderRoute: typeof SpaceRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/assessment/retelling': {
-      id: '/assessment/retelling'
-      path: '/retelling'
-      fullPath: '/assessment/retelling'
-      preLoaderRoute: typeof AssessmentRetellingRouteImport
-      parentRoute: typeof AssessmentRoute
+    '/confirm': {
+      id: '/confirm'
+      path: '/confirm'
+      fullPath: '/confirm'
+      preLoaderRoute: typeof ConfirmRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/assessment/result': {
-      id: '/assessment/result'
-      path: '/result'
-      fullPath: '/assessment/result'
-      preLoaderRoute: typeof AssessmentResultRouteImport
-      parentRoute: typeof AssessmentRoute
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/assessment/reading': {
-      id: '/assessment/reading'
-      path: '/reading'
-      fullPath: '/assessment/reading'
-      preLoaderRoute: typeof AssessmentReadingRouteImport
-      parentRoute: typeof AssessmentRoute
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/assessment/question': {
-      id: '/assessment/question'
-      path: '/question'
-      fullPath: '/assessment/question'
-      preLoaderRoute: typeof AssessmentQuestionRouteImport
-      parentRoute: typeof AssessmentRoute
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/students/': {
-      id: '/_app/students/'
-      path: '/students'
-      fullPath: '/students/'
-      preLoaderRoute: typeof AppStudentsIndexRouteImport
-      parentRoute: typeof AppRoute
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/students/$id': {
-      id: '/_app/students/$id'
+    '/$space/': {
+      id: '/$space/'
+      path: '/'
+      fullPath: '/$space/'
+      preLoaderRoute: typeof SpaceIndexRouteImport
+      parentRoute: typeof SpaceRoute
+    }
+    '/$space/settings': {
+      id: '/$space/settings'
+      path: '/settings'
+      fullPath: '/$space/settings'
+      preLoaderRoute: typeof SpaceSettingsRouteImport
+      parentRoute: typeof SpaceRoute
+    }
+    '/$space/texts': {
+      id: '/$space/texts'
+      path: '/texts'
+      fullPath: '/$space/texts'
+      preLoaderRoute: typeof SpaceTextsRouteImport
+      parentRoute: typeof SpaceRoute
+    }
+    '/$space/listen/$studentId': {
+      id: '/$space/listen/$studentId'
+      path: '/listen/$studentId'
+      fullPath: '/$space/listen/$studentId'
+      preLoaderRoute: typeof SpaceListenStudentIdRouteImport
+      parentRoute: typeof SpaceRoute
+    }
+    '/$space/records/$id': {
+      id: '/$space/records/$id'
+      path: '/records/$id'
+      fullPath: '/$space/records/$id'
+      preLoaderRoute: typeof SpaceRecordsIdRouteImport
+      parentRoute: typeof SpaceRoute
+    }
+    '/$space/students/$id': {
+      id: '/$space/students/$id'
       path: '/students/$id'
-      fullPath: '/students/$id'
-      preLoaderRoute: typeof AppStudentsIdRouteImport
-      parentRoute: typeof AppRoute
+      fullPath: '/$space/students/$id'
+      preLoaderRoute: typeof SpaceStudentsIdRouteImport
+      parentRoute: typeof SpaceRoute
     }
   }
 }
 
-interface AppRouteChildren {
-  AppDashboardRoute: typeof AppDashboardRoute
-  AppStudentsIdRoute: typeof AppStudentsIdRoute
-  AppStudentsIndexRoute: typeof AppStudentsIndexRoute
+interface SpaceRouteChildren {
+  SpaceSettingsRoute: typeof SpaceSettingsRoute
+  SpaceTextsRoute: typeof SpaceTextsRoute
+  SpaceIndexRoute: typeof SpaceIndexRoute
+  SpaceListenStudentIdRoute: typeof SpaceListenStudentIdRoute
+  SpaceRecordsIdRoute: typeof SpaceRecordsIdRoute
+  SpaceStudentsIdRoute: typeof SpaceStudentsIdRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppDashboardRoute: AppDashboardRoute,
-  AppStudentsIdRoute: AppStudentsIdRoute,
-  AppStudentsIndexRoute: AppStudentsIndexRoute,
+const SpaceRouteChildren: SpaceRouteChildren = {
+  SpaceSettingsRoute: SpaceSettingsRoute,
+  SpaceTextsRoute: SpaceTextsRoute,
+  SpaceIndexRoute: SpaceIndexRoute,
+  SpaceListenStudentIdRoute: SpaceListenStudentIdRoute,
+  SpaceRecordsIdRoute: SpaceRecordsIdRoute,
+  SpaceStudentsIdRoute: SpaceStudentsIdRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
-
-interface AssessmentRouteChildren {
-  AssessmentQuestionRoute: typeof AssessmentQuestionRoute
-  AssessmentReadingRoute: typeof AssessmentReadingRoute
-  AssessmentResultRoute: typeof AssessmentResultRoute
-  AssessmentRetellingRoute: typeof AssessmentRetellingRoute
-  AssessmentSetupRoute: typeof AssessmentSetupRoute
-}
-
-const AssessmentRouteChildren: AssessmentRouteChildren = {
-  AssessmentQuestionRoute: AssessmentQuestionRoute,
-  AssessmentReadingRoute: AssessmentReadingRoute,
-  AssessmentResultRoute: AssessmentResultRoute,
-  AssessmentRetellingRoute: AssessmentRetellingRoute,
-  AssessmentSetupRoute: AssessmentSetupRoute,
-}
-
-const AssessmentRouteWithChildren = AssessmentRoute._addFileChildren(
-  AssessmentRouteChildren,
-)
+const SpaceRouteWithChildren = SpaceRoute._addFileChildren(SpaceRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AppRoute: AppRouteWithChildren,
-  AssessmentRoute: AssessmentRouteWithChildren,
+  SpaceRoute: SpaceRouteWithChildren,
+  ConfirmRoute: ConfirmRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

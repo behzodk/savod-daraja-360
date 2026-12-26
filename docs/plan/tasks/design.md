@@ -1,0 +1,16 @@
+You are the lead product designer for Savod360. Read /Users/behzod/codes/savod_360/savod-v2/docs/plan/brief.md first and obey its isolation rules. Look at the existing code under /Users/behzod/codes/savod_360/savod-v2/src (routes, components/savod, lib/savod) only to know what is being replaced.
+
+Write ONE file: /Users/behzod/codes/savod_360/savod-v2/docs/plan/design.md. Create or edit nothing else. Lighter models will write code directly from this file, so it must be decisive and unambiguous: no options, no "consider". Target 450-700 lines.
+
+Two other planners work in parallel: one owns the types, data store, scoring and database; one owns the reading texts and practice activities. Do not design those; refer to them by name.
+
+Contents:
+1. Critique of the brief: what is weak or missing in the product logic, and the decision you make for each. Be critical; e.g. how a teacher realistically marks 60-90 words read at full speed on a phone while also managing a child, what happens on interruption, what the class page says on day 1 with zero results, what makes a teacher come back next week.
+2. Tokens: exact colours in oklch with roles and verified contrast for text pairs (compute contrast with a small throwaway script in your scratch output, not in the repo), type scale, Commissioner axis settings (FLAR 0-100, VOLM 0-100, wght) for display vs UI, Andika use, spacing, radii (vary by role, not one radius everywhere), borders, elevation policy, motion. Tailwind 4 @theme names for each token.
+3. The signature marked-passage component: exact visual spec of each mark (misread, skipped, self-corrected, last word, AI-proposed-but-unconfirmed), states, tapping, keyboard and screen-reader behaviour, line-height, long-press-free on touch, selection feedback.
+4. Component inventory: name, purpose, props in words, states. Keep it small.
+5. Every screen (landing, login/signup/forgot/reset, privacy, first-run onboarding, class page, student, listen session with every step and both device set-ups, record, texts, settings, demo banner, 404/error): purpose, ASCII layout for 375px and 1280px, hierarchy, exact interactions, loading/empty/error states, and the EXACT copy in Uzbek and English for headings, buttons, hints, errors and empty states. Uzbek must be natural and warm for a primary teacher, use sen/siz correctly (siz to teachers), ‘ in o‘/g‘ and ’ for tutuq belgisi. Do not call a feature "AI" where plain words do; say honestly what the machine does.
+6. Landing page: the hero is the live marked passage the visitor can tap, with numbers that recompute. State the argument of the page in order, with full copy. No fake testimonials, fake usage numbers, fake logos or unverifiable claims. Must persuade both an Uzbek teacher and (in English) a Y Combinator partner.
+7. A self-review: list each place where the design would look AI-generated or templated, and the change you made.
+
+Your final message: under 200 words, listing the most consequential decisions and anything that contradicts the brief.

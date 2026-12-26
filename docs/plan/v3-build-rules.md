@@ -1,0 +1,10 @@
+# Rules for packages A to D
+- Work only in /Users/behzod/codes/savod_360/savod-v2. Never read, write or run anything in ../savod-daraja-360. No git commit/push, hosted Supabase, Vercel, npm install, real API calls, or ports 8080/8081/3000.
+- Read `v3-brief.md`, then `design-v3.md` in full. It is approved and exact: layout, copy (uz | en), motion, honesty rules. Your package is in section 6.2. Edit only your package's files. Four engineers work at once: foundation files (section 6.1) and other packages' files are frozen for you. If you need a change there, work around it cleanly or report it; do not edit.
+- The foundation is built. Read `src/components/passage/*`, `src/components/insight/*`, `src/lib/test-reading.ts` before writing anything and reuse them; do not build a second version of anything they do. Additive props: MarkedPassage `untold, clock, reveal, plain`; ReadingSheet `onFixTime, onEdit`; `INSIGHT_LENS`; `patternOf()`; `SAMPLE_RHYTHM_LABEL`.
+- `Speech.timeByTeacher` exists: the teacher's time wins over the measured span.
+- Existing safety behaviour stays: drafts, leave guards, offline and session expiry handling, two-tab protection, idempotent saves, consent, labels, focus handling.
+- Aim for the wow: build, look, refine. Each screen's "memorable moment" must really work and feel deliberate. Structured, not cluttered. No decoration that explains nothing.
+- The dev server at http://localhost:8090 runs with hot reload; never start, stop or restart it. While others edit, a page may briefly fail; wait and retry. Use your own new Browser pane tab and close only that one. Never clear cookies or storage (shared with the owner). Check 360, 390, 768 and 1280, Uzbek and English, keyboard only. Use the sample class (/demo); do not create accounts.
+- Finish with vitest, tsc and eslint in one parallel command. Another package's half-finished file may fail; report that and fix only your own.
+- Final message under 200 words: files, what you saw in the browser, observed test results, deviations and why, anything unfinished or weak. Never claim something you did not check.
