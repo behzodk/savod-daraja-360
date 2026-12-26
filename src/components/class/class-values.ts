@@ -1,4 +1,5 @@
 /** What the class form accepts, checked against the same limits as the database. */
+import { RULE } from "@/lib/score";
 import { LIMITS, type Grade } from "@/lib/types";
 
 /** Numbers to start with, chosen by us. Not an official norm, and the hint says so. */
@@ -17,7 +18,7 @@ export function parseTarget(text: string): number | null | "bad" {
   const value = text.trim();
   if (!value) return null;
   const n = /^\d+$/.test(value) ? Number(value) : NaN;
-  return n >= 1 && n <= LIMITS.targetWcpm ? n : "bad";
+  return n >= 1 && n <= RULE.maxWcpm ? n : "bad";
 }
 
 export function classErrors(values: ClassValues): ClassError[] {

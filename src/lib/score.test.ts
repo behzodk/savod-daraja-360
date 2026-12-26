@@ -277,6 +277,11 @@ describe("an implausible reading time", () => {
     expect(s.cautions).toContain("time-implausible");
   });
 
+  it("refuses the speed of a wrong recording, but keeps a fast reader", () => {
+    expect(score(reading({ seconds: 12.6, lastWord: 51 }, 52)).accuracy).toBeNull();
+    expect(score(reading({ seconds: 34 })).wcpm).toBeCloseTo(176.5, 1);
+  });
+
   it("gives no other focus either", () => {
     const poor = { ...fast, retell: [false, false, false, false], answers: [] };
     expect(verdict({ ...poor, marks: marks(3) }, 42)).toEqual([null, "time-implausible"]);

@@ -34,8 +34,7 @@ function contentSecurityPolicy(nonce: string) {
   const supabase = supabaseConfig ? ` ${new URL(supabaseConfig.url).origin}` : "";
   return [
     "default-src 'self'",
-    "worker-src 'self' blob:",
-    `script-src 'self' 'wasm-unsafe-eval' 'nonce-${nonce}'`,
+    `script-src 'self' 'nonce-${nonce}'`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     "img-src 'self' data:",

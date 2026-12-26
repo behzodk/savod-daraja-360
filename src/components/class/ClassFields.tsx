@@ -106,8 +106,8 @@ export function ClassFields({
         error={
           errors.includes("target") &&
           t(
-            "Maqsad 1 dan 250 gacha butun son bo‘lsin.",
-            "The target must be a whole number from 1 to 250.",
+            "Maqsad 1 dan 180 gacha butun son bo‘lsin.",
+            "The target must be a whole number from 1 to 180.",
           )
         }
       >

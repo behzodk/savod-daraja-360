@@ -223,12 +223,6 @@ export function Analysis({
     void run();
   }
 
-  if (search.local && searching)
-    return (
-      <p role="status">
-        {t("Yozuv matn bilan solishtirilmoqda…", "Checking the recording against the text…")}
-      </p>
-    );
   if (done && result.lastWord === end && result.found > 0)
     return (
       <p role="status" className="text-small">
@@ -242,12 +236,17 @@ export function Analysis({
     );
   return (
     <div className="flex flex-col gap-2">
-      {search.local && result && (
-        <Button variant="secondary" onClick={() => void run(true)}>
-          {t("Qayta tekshirish", "Retry on this device")}
-        </Button>
+      {(space === "demo" || available === false) && (
+        <p className="text-small">
+          {space === "demo"
+            ? t(
+                "Namuna sinfda yozuv avtomatik tekshirilmaydi. Yozuvni eshitib, xatolarni o‘zingiz belgilang.",
+                "The sample class does not check recordings automatically. Listen and mark the errors yourself.",
+              )
+            : message("not-configured", t)}
+        </p>
       )}
-      {available && !done && (result || searching) && (
+      {available && !done && (
         <>
           <Button
             busy={searching}

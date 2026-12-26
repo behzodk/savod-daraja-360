@@ -10,11 +10,14 @@ import type { Recording } from "@/lib/recorder";
 export function Player({
   recording,
   onPlay,
+  onHeard,
   audioRef,
 }: {
   recording: Recording;
   /** Anything else making sound should stop. */
   onPlay?: () => void;
+  /** Played to the end, or this browser cannot play it. */
+  onHeard?: () => void;
   /** For whoever has to stop this player. */
   audioRef?: RefObject<HTMLAudioElement | null>;
 }) {
@@ -28,6 +31,11 @@ export function Player({
 
   const [failed, setFailed] = useState(false);
 
+  function fail() {
+    setFailed(true);
+    onHeard?.();
+  }
+
   function toggle(restart = false) {
     const element = audio.current!;
     if (playing && !restart) return element.pause();
@@ -37,7 +45,7 @@ export function Player({
     element.playbackRate = slow ? 0.75 : 1;
     void element.play().catch((error) => {
       setPlaying(false);
-      if (error.name !== "AbortError") setFailed(true);
+      if (error.name !== "AbortError") fail();
     });
   }
 
@@ -48,9 +56,12 @@ export function Player({
         src={recording.url}
         preload="auto"
         onPlay={() => setPlaying(true)}
-        onError={() => setFailed(true)}
+        onError={fail}
         onPause={() => setPlaying(false)}
-        onEnded={() => setAt(0)}
+        onEnded={() => {
+          setAt(0);
+          onHeard?.();
+        }}
         onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)}
       />
       <Button onClick={() => toggle()}>

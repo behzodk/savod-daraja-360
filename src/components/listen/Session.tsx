@@ -17,12 +17,12 @@ import { useErrorSearch } from "./useErrorSearch";
 import { useWakeLock } from "./useWakeLock";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { LensTabs, type Lens } from "@/components/passage/LensTabs";
-import { loadRecognizer } from "@/lib/local-speech";
 import { Notice } from "@/components/Notice";
 import { Button } from "@/components/ui/button";
 import {
   elapsedAt,
   hasObservations,
+  needsListening,
   pendingWords,
   sameText,
   toAssessment,
@@ -30,7 +30,7 @@ import {
 } from "@/lib/draft";
 import { useLang, useT } from "@/lib/i18n";
 import { useSaveAssessment } from "@/lib/queries";
-import { useRecorder } from "@/lib/recorder";
+import { useRecorder, type Recording } from "@/lib/recorder";
 import { useSpace } from "@/lib/space";
 import { StoreError } from "@/lib/store";
 import { SpellingResult } from "@/components/record/ReadingSummary";
@@ -96,15 +96,13 @@ export function Session({
       dispatch({ type: "speech", speech, proposals, lastWord }),
     [dispatch],
   );
-  const search = useErrorSearch(
-    recorder.recording,
-    draft.passage?.body ?? "",
-    keepSpeech,
-    draft.step === "quiz" || draft.step === "check" || draft.step === "understand",
-  );
+  const search = useErrorSearch(recorder.recording, draft.passage?.body ?? "", keepSpeech);
   const [nextPassage, setNextPassage] = useState<Passage | null>(null);
   const [dialog, setDialog] = useState<"leave" | "confirm" | null>(null);
   const [endMissing, setEndMissing] = useState(false);
+  /** The recording the teacher has played to the end. */
+  const [heard, setHeard] = useState<Recording | null>(null);
+  const [listenFirst, setListenFirst] = useState(false);
   const bypass = useRef(false);
 
   const running = draft.runningSince !== null;
@@ -113,11 +111,8 @@ export function Session({
   const [view, setView] = useState<"words" | "rhythm">("words");
   const lens: Lens = step === "understand" ? "meaning" : view;
   useEffect(() => {
-    if (step === "read") {
-      setView("words");
-      if (setup === "device" || record) void loadRecognizer().catch(() => undefined);
-    }
-  }, [step, setup, record]);
+    if (step === "read") setView("words");
+  }, [step]);
 
   // The display ticks; the draft does not.
   const [now, setNow] = useState(() => Date.now());
@@ -198,10 +193,9 @@ export function Session({
   };
 
   const open = pendingWords(draft);
-  const waiting =
-    search.searching ||
-    recorder.state === "recording" ||
-    Boolean(recorder.recording && !search.result && !draft.speech);
+  const waiting = search.searching || recorder.state === "recording";
+  const unheard =
+    recorder.recording !== null && heard !== recorder.recording && needsListening(draft);
   const blocked = waiting || open.length > 0 || save.isPending;
   function selectLens(next: Lens) {
     if (next !== "meaning") setView(next);
@@ -212,6 +206,11 @@ export function Session({
     if (draft.lastWord === null) {
       selectLens("words");
       setEndMissing(true);
+      return;
+    }
+    if (unheard) {
+      selectLens("words");
+      setListenFirst(true);
       return;
     }
     setDialog("confirm");
@@ -341,6 +340,14 @@ export function Session({
     <>
       {endMissing && draft.lastWord === null && (
         <p role="alert">{t("Oxirgi o‘qilgan so‘zni belgilang.", "Mark the last word read.")}</p>
+      )}
+      {listenFirst && unheard && (
+        <p role="alert">
+          {t(
+            "Bu o‘qishni hali hech kim tekshirmagan. Avval yozuvni oxirigacha eshiting.",
+            "Nobody has checked this reading yet. Play the recording to the end first.",
+          )}
+        </p>
       )}
       {save.isError && (
         <Notice kind="error">
@@ -558,6 +565,7 @@ export function Session({
             proposals={open}
             onAnswered={(word) => dispatch({ type: "answered", word })}
             recording={recorder.recording}
+            onHeard={() => setHeard(recorder.recording)}
             tools={
               <>
                 {lostNotice}

@@ -94,8 +94,11 @@ export const RULE = {
   minComprehensionPoints: 3,
   /** Reading less of the text than this makes a low comprehension result unfair. */
   finishedShare: 0.9,
-  /** Faster than speech: the timer was stopped too early or started too late. */
-  maxWcpm: 250,
+  /**
+   * Faster than a primary pupil reads aloud: the time or the last word is wrong. Our estimate,
+   * not a norm.
+   */
+  maxWcpm: 180,
 } as const;
 
 /** A recording as far as the child read: nothing beyond, and no pause across an unheard word. */

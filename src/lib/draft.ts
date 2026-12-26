@@ -233,6 +233,18 @@ export function pendingWords(draft: Draft) {
 }
 
 /** The record to save. It does not change the draft, so saving again gives the same row. */
+/**
+ * Words up to the last one read that neither the analysis placed nor the teacher marked. On paper
+ * the teacher marks while listening; on screen they would count as correct unheard.
+ */
+export function needsListening(draft: Draft): boolean {
+  if (draft.setup !== "device" || draft.lastWord === null) return false;
+  const marked = new Set(draft.marks.map((m) => m.word));
+  const placed = draft.speech?.timings.map(Boolean).lastIndexOf(true) ?? -1;
+  for (let word = placed + 1; word <= draft.lastWord; word++) if (!marked.has(word)) return true;
+  return false;
+}
+
 export function toAssessment(draft: Draft, lang: "uz" | "en", now = Date.now()): Assessment {
   if (pendingWords(draft).length) throw new Error("Review flagged words before scoring");
   const passage = draft.passage!;

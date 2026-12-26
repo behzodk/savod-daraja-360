@@ -38,7 +38,7 @@ it("takes a recording transcript through teacher review into the pupil's dated h
   });
   draft = reducer(draft, {
     type: "speech",
-    speech: speechOf("vosk-uz-0.22", reading),
+    speech: speechOf("scribe_v2", reading),
     proposals: reading.marks,
     lastWord: reading.lastWord!,
   });

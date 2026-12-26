@@ -3,14 +3,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { hooks, render } from "./hooks.harness";
 import { useErrorSearch } from "./useErrorSearch";
 import type { Recording } from "@/lib/recorder";
-import { recognize } from "@/lib/local-speech";
 import { transcribe } from "@/lib/speech.functions";
 
 vi.mock("react", async (real) => ({
   ...(await real<object>()),
   ...(await import("./hooks.harness")).hooks,
 }));
-vi.mock("@/lib/local-speech", () => ({ recognize: vi.fn() }));
 vi.mock("@/lib/speech.functions", () => ({ transcribe: vi.fn(), speechAvailable: vi.fn() }));
 void hooks;
 afterEach(() => vi.unstubAllGlobals());
@@ -95,17 +93,4 @@ describe("an analysis that gives no result", () => {
     expect(await outcome(thrown)).toEqual({ code: "failed" });
     vi.useRealTimers();
   });
-});
-
-it("automatically checks each recording once on the device, including in demo", async () => {
-  vi.mocked(transcribe).mockClear();
-  vi.mocked(recognize).mockResolvedValue({ ...answer, words: [...answer.words] });
-  const clip = recording();
-  const received = vi.fn();
-  const search = render(() => useErrorSearch(clip, "Bir ikki uch.", received, true));
-  expect(search().searching).toBe(true);
-  await vi.waitFor(() => expect(received).toHaveBeenCalledOnce());
-  expect(search(true).result).toMatchObject({ lastWord: 1, found: 0 });
-  expect(recognize).toHaveBeenCalledOnce();
-  expect(transcribe).not.toHaveBeenCalled();
 });

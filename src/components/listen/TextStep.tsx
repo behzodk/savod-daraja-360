@@ -173,8 +173,8 @@ export function TextStep({
             <p className="text-small text-ink-soft">
               {setup === "device"
                 ? t(
-                    "Bola ekrandan o‘qiydi. Yozuv shu qurilmada avtomatik tekshiriladi. Birinchi marta 48 MB yuklanadi.",
-                    "The child reads on screen. This device checks the recording automatically. First download is 48 MB.",
+                    "Bola ekrandan o‘qiydi. Keyin yozuvni eshitasiz yoki tahlil qildirasiz.",
+                    "The child reads on screen. Afterwards you listen to the recording or have it analysed.",
                   )
                 : t("Bola qog‘ozdan o‘qiydi.", "Reading from paper.")}
             </p>
@@ -206,8 +206,8 @@ export function TextStep({
                     <span className="block">{t("Shu ekrandan", "From this screen")}</span>
                     <span className="block text-small text-ink-soft">
                       {t(
-                        "Yozuv avtomatik tekshiriladi.",
-                        "The recording is checked automatically.",
+                        "O‘qish yozib olinadi, xatolarni keyin belgilaysiz.",
+                        "The reading is recorded and you mark errors afterwards.",
                       )}
                     </span>
                   </span>

@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { classChanged, classErrors, parseTarget } from "./class-values";
 
 describe("class form", () => {
-  it("accepts an empty target and refuses anything but 1 to 250", () => {
+  it("accepts an empty target and refuses anything but 1 to 180", () => {
     expect(parseTarget("  ")).toBeNull();
     expect(parseTarget(" 60 ")).toBe(60);
-    for (const bad of ["0", "251", "1.5", "-3", "abc", "1e2"]) expect(parseTarget(bad)).toBe("bad");
+    for (const bad of ["0", "181", "1.5", "-3", "abc", "1e2"]) expect(parseTarget(bad)).toBe("bad");
   });
 
   it("needs a name within the limit and a grade", () => {

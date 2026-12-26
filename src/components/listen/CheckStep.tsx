@@ -44,6 +44,8 @@ export interface CheckStepProps {
   tools?: ReactNode;
   /** The voice, while it is still in memory. */
   recording?: Recording | null;
+  /** The whole recording has been played. */
+  onHeard?: () => void;
   /** Below the passage on a phone, so the text is reached sooner. */
   footer?: ReactNode;
   /** The main button, in the dock. */
@@ -68,6 +70,7 @@ export function CheckStep({
   onAnswered,
   tools,
   recording,
+  onHeard,
   footer,
   action,
   waiting,
@@ -356,7 +359,12 @@ export function CheckStep({
           <div className="order-1">
             {recording && (
               <div className="mb-3 flex flex-wrap items-center gap-2 rounded-dock bg-leaf p-3">
-                <Player recording={recording} onPlay={replay.pause} audioRef={fullPlayer} />
+                <Player
+                  recording={recording}
+                  onPlay={replay.pause}
+                  onHeard={onHeard}
+                  audioRef={fullPlayer}
+                />
                 {audible && places.length > 0 && (
                   <Button
                     variant="text"

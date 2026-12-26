@@ -231,8 +231,8 @@ export function ASession() {
         <Step
           n={2}
           text={t(
-            "Bola ekrandan o‘qiydi. Qurilma yozuvni matn bilan solishtirib, farqlar va to‘xtashlarni belgilaydi.",
-            "Record the child reading aloud. The device compares the recording with the text and marks differences and pauses.",
+            "Bola ekrandan o‘qiydi. Ruxsat bersangiz, dastur yozuvni matn bilan solishtirib, farqlar va to‘xtashlarni belgilaydi.",
+            "Record the child reading aloud. If you allow it, the program compares the recording with the text and marks differences and pauses.",
           )}
         >
           <div className="flex gap-3">

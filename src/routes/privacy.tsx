@@ -47,8 +47,8 @@ function PrivacyPage() {
       q: t("Ovoz boshqa xizmatga yuboriladimi?", "Is the audio sent to another service?"),
       a: [
         t(
-          "Avtomatik tekshiruv qurilmangizda bajariladi. Yozuv faqat ruxsat berib, “ElevenLabs orqali tekshirish” tugmasini bossangiz yuboriladi. Shunda yozuv matnga aylantirish uchun ElevenLabs xizmatiga yuboriladi. Bolaning ismi yuborilmaydi. Yozuvda ism aytilgan bo‘lsa, u ham eshitiladi.",
-          "Automatic checks run on your device. A recording leaves the device only if you consent and select “Check with ElevenLabs”. The recording is then sent to ElevenLabs to be turned into text. The child’s name is not sent. If a name is spoken in the recording, it will be heard.",
+          "Yozuv faqat ruxsat berib, “ElevenLabs orqali tekshirish” tugmasini bossangiz yuboriladi. Shunda yozuv matnga aylantirish uchun ElevenLabs xizmatiga yuboriladi. Bolaning ismi yuborilmaydi. Yozuvda ism aytilgan bo‘lsa, u ham eshitiladi.",
+          "A recording leaves the device only if you consent and select “Check with ElevenLabs”. The recording is then sent to ElevenLabs to be turned into text. The child’s name is not sent. If a name is spoken in the recording, it will be heard.",
         ),
         t(
           "Bunda yozuv O‘zbekistondan tashqariga chiqadi va ElevenLabs uni o‘zida saqlab qolishi mumkin.",

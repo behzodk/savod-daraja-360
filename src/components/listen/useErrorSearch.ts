@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
-import { recognize } from "@/lib/local-speech";
 import type { Recording } from "@/lib/recorder";
 import { tokenize } from "@/lib/score";
 import { AUDIO, type SpeechErrorCode } from "@/lib/speech";
@@ -34,20 +33,17 @@ function withTimeout<T>(work: Promise<T>): Promise<T | "timeout"> {
 async function search(
   recording: Recording,
   body: string,
-  local: boolean,
 ): Promise<{ result: SearchResult; proposals: ProposedMark[]; speech?: Speech }> {
   const fail = (code: SearchCode) => ({ result: { code }, proposals: [] });
   // Refused here too, so a recording that cannot pass is never sent.
-  if (!local && recording.blob.size > AUDIO.maxBytes) return fail("too-large");
-  if (!local && recording.seconds > AUDIO.maxSeconds) return fail("too-long");
-  if (!local && !navigator.onLine) return fail("offline");
+  if (recording.blob.size > AUDIO.maxBytes) return fail("too-large");
+  if (recording.seconds > AUDIO.maxSeconds) return fail("too-long");
+  if (!navigator.onLine) return fail("offline");
   const form = new FormData();
   form.append("audio", recording.blob);
   form.append("seconds", String(Math.max(AUDIO.minSeconds, Math.round(recording.seconds))));
   try {
-    const answer = local
-      ? await recognize(recording.blob)
-      : await withTimeout(transcribe({ data: form }));
+    const answer = await withTimeout(transcribe({ data: form }));
     if (answer === "timeout") return fail("timeout");
     if (!answer.ok) return fail(answer.code);
     const reading = alignReading(tokenize(body), answer.words);
@@ -71,7 +67,6 @@ async function search(
 interface Held {
   /** The recording it belongs to: a new one starts clean. */
   of: Recording;
-  local: boolean;
   /** When it was sent. */
   since: number;
   result: SearchResult | null;
@@ -86,7 +81,6 @@ export function useErrorSearch(
   body: string,
   /** Receives what a successful search found, to be kept with the session. */
   onSpeech?: (speech: Speech | undefined, proposals: ProposedMark[], lastWord: number) => void,
-  automatic = false,
 ) {
   const [held, setHeld] = useState<Held | null>(null);
   const latest = useRef(recording);
@@ -96,26 +90,16 @@ export function useErrorSearch(
   /** Which run is wanted: an answer to an older or cleared one is dropped. */
   const token = useRef(0);
 
-  const run = useCallback(
-    async (local = false) => {
-      if (!recording) return;
-      const ticket = ++token.current;
-      const since = Date.now();
-      setHeld({ of: recording, local, since, result: null });
-      const { result, speech, proposals } = await search(recording, body, local);
-      if (ticket !== token.current || latest.current !== recording) return;
-      setHeld({ of: recording, local, since, result });
-      if (!("code" in result)) onSpeech?.(speech, proposals, result.lastWord);
-    },
-    [recording, body, onSpeech],
-  );
-
-  const started = useRef<Recording | null>(null);
-  useEffect(() => {
-    if (!automatic || !recording || started.current === recording) return;
-    started.current = recording;
-    void run(true);
-  }, [automatic, recording, run]);
+  const run = useCallback(async () => {
+    if (!recording) return;
+    const ticket = ++token.current;
+    const since = Date.now();
+    setHeld({ of: recording, since, result: null });
+    const { result, speech, proposals } = await search(recording, body);
+    if (ticket !== token.current || latest.current !== recording) return;
+    setHeld({ of: recording, since, result });
+    if (!("code" in result)) onSpeech?.(speech, proposals, result.lastWord);
+  }, [recording, body, onSpeech]);
 
   const clear = useCallback(() => {
     token.current++;
@@ -123,7 +107,6 @@ export function useErrorSearch(
   }, []);
 
   return {
-    local: mine?.local ?? false,
     searching: mine !== null && mine.result === null,
     since: mine?.since ?? null,
     result: mine?.result ?? null,

@@ -8,6 +8,7 @@ import {
   elapsedAt,
   hasObservations,
   loadDraft,
+  needsListening,
   newDraft,
   reducer,
   saveDraft,
@@ -355,5 +356,35 @@ describe("review before scoring", () => {
     expect(toAssessment(shorter, "uz").lastWord).toBe(1);
     const checked = run(restored, { type: "answered", word: 2 });
     expect(toAssessment(checked, "uz").lastWord).toBe(8);
+  });
+});
+
+describe("a reading nobody has checked", () => {
+  const read = (over: Partial<Draft>): Draft => ({
+    ...newDraft("demo", "s", "device", T),
+    lastWord: 2,
+    ...over,
+  });
+  const placed = (words: number): Speech => ({
+    model: "m",
+    timings: Array.from({ length: 5 }, (_, i) => (i < words ? { start: i, end: i + 1 } : null)),
+    repeats: [],
+    pauses: [],
+  });
+
+  it("must be listened to unless every word was placed or marked", () => {
+    expect(needsListening(read({}))).toBe(true);
+    expect(needsListening(read({ speech: placed(3) }))).toBe(false);
+    // The teacher moved the end past what the analysis heard.
+    expect(needsListening(read({ speech: placed(2) }))).toBe(true);
+    expect(needsListening(read({ speech: placed(2), marks: [{ word: 2, kind: "skipped" }] }))).toBe(
+      false,
+    );
+  });
+
+  it("does not hold up paper, where the teacher marks while listening, or an empty reading", () => {
+    expect(needsListening(read({ setup: "paper" }))).toBe(false);
+    expect(needsListening(read({ lastWord: -1 }))).toBe(false);
+    expect(needsListening(read({ lastWord: null }))).toBe(false);
   });
 });
